@@ -8,7 +8,7 @@
 <meta property="og:url" content="https://cj323600-maker.github.io/wedding-invitation/">
 <meta property="og:title" content="이재준 · 이유림 결혼합니다">
 <meta property="og:description" content="2027년 3월 27일 토요일 오후 1시, 켄싱턴호텔 여의도 15층">
-<meta property="og:image" content="https://cj323600-maker.github.io/wedding-invitation/photos/share.jpg">
+<meta property="og:image" content="https://cj323600-maker.github.io/wedding-invitation/photos/share.jpg?v=2">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <script>if(!matchMedia('(prefers-reduced-motion:reduce)').matches)document.documentElement.classList.add('mo')</script>
@@ -45,7 +45,7 @@ nav a{flex:1;min-height:44px;display:grid;place-items:center;border-radius:99px;
 nav a.on{background:#efe6d8;color:var(--ink);font-weight:700}
 /* 표지 */
 .cover{padding:0;position:relative;height:100vh;height:100svh;min-height:600px;max-height:940px;overflow:hidden;background:#c9d5df}
-.pic{position:absolute;inset:0}.pic svg,.pic img{width:100%;height:100%;object-fit:cover;display:block}
+.pic{position:absolute;inset:0}.pic svg,.pic img{width:100%;height:100%;object-fit:cover;object-position:72% 0;display:block}
 .mo .pic{transform:scale(1.14);transition:transform 3s cubic-bezier(.2,.7,.2,1)}.mo .go .pic{transform:none}
 .cover::after{content:"";position:absolute;inset:auto 0 0;height:33%;background:linear-gradient(#faf7f100,#faf7f1f2 34%,var(--bg) 60%)}
 #petal{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
@@ -101,9 +101,10 @@ input[type=text]{font:inherit;width:100%;height:48px;padding:0 14px;border:1px s
 .step{display:grid;grid-template-columns:46px minmax(0,1fr) 46px;border:1px solid var(--line);border-radius:12px}.step button{border:0;background:none;padding:0;font-size:22px;min-height:46px}
 .step input{border:0;background:none;width:100%;text-align:center;font:inherit;font-size:18px;color:var(--ink);appearance:textfield}.step input::-webkit-inner-spin-button{appearance:none}
 #err{color:#a8152f;font-size:15px;line-height:1.5;min-height:1.5em;margin:0 0 6px;text-align:center}
-.end{display:flex;justify-content:space-between;margin-top:4px}.end button{border:0;background:none;color:var(--sub);padding:6px}
+.end{display:flex;justify-content:center;margin-top:4px}.end button{border:0;background:none;color:var(--sub);padding:6px}
 button:disabled{opacity:.6}
-@media(max-width:360px){.dot{display:block;height:0;overflow:hidden}nav a{font-size:14px}section{padding-inline:18px}.pics{margin-inline:-18px}form,#done{padding-inline:16px}}
+.dot{display:block;height:0;overflow:hidden}
+@media(max-width:360px){nav a{font-size:14px}section{padding-inline:18px}.pics{margin-inline:-18px}form,#done{padding-inline:16px}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <g id="f"><g fill="#f6b9c6" stroke="#d98799" stroke-width=".6"><circle id="p" cy="-7" r="5.4"/><use href="#p" transform="rotate(72)"/><use href="#p" transform="rotate(144)"/><use href="#p" transform="rotate(216)"/><use href="#p" transform="rotate(288)"/></g><circle r="4" fill="#fbdfe4"/><path stroke="#a94a60" stroke-width=".8" d="M0 0v-6M0 0l6-2M0 0l4 5M0 0l-4 5M0 0l-6-2"/><circle r="1.5" fill="#e6b04a"/></g>
@@ -157,7 +158,7 @@ button:disabled{opacity:.6}
 <div id="more"><fieldset class="row"><div><label class="lab" for="ad">어른 (본인 포함)</label><div class="step"><button type="button" data-t="ad" data-d="-1" aria-label="어른 줄이기">−</button><input type="number" id="ad" value="1" min="1" max="20" inputmode="numeric"><button type="button" data-t="ad" data-d="1" aria-label="어른 늘리기">+</button></div></div>
 <div><label class="lab" for="ch-n">어린이</label><div class="step"><button type="button" data-t="ch-n" data-d="-1" aria-label="어린이 줄이기">−</button><input type="number" id="ch-n" value="0" min="0" max="20" inputmode="numeric"><button type="button" data-t="ch-n" data-d="1" aria-label="어린이 늘리기">+</button></div></div></fieldset>
 <fieldset><legend>식사하시나요?</legend><div class="seg"><label><input type="radio" name="meal" value="식사함" checked><span>식사함</span></label><label><input type="radio" name="meal" value="식사 안 함"><span>식사 안 함</span></label></div></fieldset></div>
-<p id="err" role="alert"></p><button class="main" id="send">회신 보내기</button><div class="end"><button type="button" id="hide">오늘 하루 보지 않기</button><button type="button" id="x">닫기</button></div></form>
+<p id="err" role="alert"></p><button class="main" id="send">회신 보내기</button><div class="end"><button type="button" id="x">닫기</button></div></form>
 <div id="done" hidden style="text-align:center"><h2 tabindex="-1" id="dh">감사합니다</h2><p id="msg" style="margin:14px 0 22px"></p><button class="main" id="ok">확인</button></div></dialog>
 <script src="config.js"></script>
 <script>{
@@ -197,8 +198,7 @@ let popped=false,busy=false,rid='';
 const open=()=>{popped=true;if(dlg.open)return;$('form').hidden=false;$('done').hidden=true;$('err').textContent='';sync();dlg.showModal();document.body.classList.add('lock')};
 dlg.onclose=()=>document.body.classList.remove('lock');$('open').onclick=open;$('x').onclick=$('ok').onclick=()=>dlg.close();
 dlg.onclick=e=>{if(e.target==dlg&&e.clientY<dlg.getBoundingClientRect().top)dlg.close()};
-const store=(k,v)=>{try{return v===undefined?localStorage.getItem(k):localStorage.setItem(k,v)}catch{return null}};
-$('hide').onclick=()=>{store('rsvp-hide',kst());dlg.close()};$('form').onchange=sync;$('form').oninput=()=>rid='';
+$('form').onchange=sync;$('form').oninput=()=>rid='';
 document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{rid='';const i=$(b.dataset.t);i.value=Math.min(+i.max,Math.max(+i.min,(+i.value||0)+ +b.dataset.d))});
 $('form').onsubmit=async e=>{e.preventDefault();if(busy)return;const err=t=>$('err').textContent=t,name=$('nm').value.trim(),go=pick('go'),ad=+$('ad').value,ch=+$('ch-n').value,ok=(v,a)=>Number.isInteger(v)&&v>=a&&v<=20;
 if(!pick('side')){err('신랑측과 신부측 중에서 골라 주세요.');document.querySelector('[name=side]').focus();return}
@@ -207,11 +207,12 @@ if(go=='참석'&&(!ok(ad,1)||$('ch-n').value===''||!ok(ch,0))){err('어른은 1~
 rid||=Date.now().toString(36)+Math.random().toString(36).slice(2,10); // 다시 보내도 한 번만 저장되도록 회신번호를 유지
 const y=go=='참석';busy=true;$('send').disabled=true;$('send').textContent='보내는 중';err('');
 try{const r=await fetch(API+'/rsvp',{method:'POST',body:JSON.stringify({id:rid,side:pick('side'),name,go,adult:y?ad:0,child:y?ch:0,meal:y?pick('meal'):''}),signal:AbortSignal.timeout?.(20000)});const j=await r.json();if(!j.ok)throw 0;
-$('msg').textContent=y?`${name}님, 총 ${ad+ch}명 참석으로 전해 드렸습니다.`:`${name}님, 전해 주신 마음 감사히 간직하겠습니다.`;store('rsvp-hide','sent');rid='';$('form').reset();sync();$('form').hidden=true;$('done').hidden=false;$('dh').focus()}
+$('msg').textContent=y?`${name}님, 총 ${ad+ch}명 참석으로 전해 드렸습니다.`:`${name}님, 전해 주신 마음 감사히 간직하겠습니다.`;rid='';$('form').reset();sync();$('form').hidden=true;$('done').hidden=false;$('dh').focus()}
 catch{err('전송되었는지 확인하지 못했습니다. 다시 눌러 주세요. 두 번 저장되지 않습니다.')}
 finally{busy=false;$('send').disabled=false;$('send').textContent='회신 보내기'}};
-// 인트로가 끝나면 바로 한 번 표시 (오늘 하루 보지 않기 · 이미 회신한 경우 제외)
-const auto1=()=>{const h=store('rsvp-hide');if(!location.search.includes('preview')&&h!=kst()&&h!='sent')setTimeout(()=>{if(!popped)open()},500)};
+// 들어올 때마다 인트로가 끝나면 표시 (대시보드 미리 보기는 제외). 뒤로 가기로 돌아온 경우도 포함
+const preview=location.search.includes('preview'),auto1=()=>{if(!preview)setTimeout(()=>{if(!popped)open()},500)};
+addEventListener('pageshow',e=>{if(e.persisted&&!preview&&cover.classList.contains('go'))open()});
 const copy=async(e,t,done='복사했습니다')=>{const o=e.dataset.o||=e.textContent;try{await navigator.clipboard.writeText(t);e.textContent=done}catch{e.textContent='복사 안 됨'}setTimeout(()=>e.textContent=o,2000)};
 const cp=(b,t)=>$(b).onclick=()=>copy($(b),t);
 // 계좌번호 · 연락처: 대시보드 관리탭에 적은 번호를 불러옴(이 저장소에는 번호를 두지 않음)
