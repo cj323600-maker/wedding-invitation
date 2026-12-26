@@ -5,7 +5,8 @@ window.kakaoShare = (button, say) => {
   const C = window.INVITE || {}, home = 'https://cj323600-maker.github.io/wedding-invitation/';
   if (!C.kakao || !button) return;
   const s = document.createElement('script');
-  s.src = 'https://t1.kakaocdn.net/kakao_js_sdk/2.8.1/kakao.min.js';
+  s.src = 'https://t1.kakaocdn.net/kakao_js_sdk/2.8.5/kakao.min.js';
+  s.integrity = 'sha384-v6JKY3z4FUkWq21oZDHZe74YvuPk/WUrVLrDHTBojHXClOSa3iXy7sCXPY1jkFbj'; // 카카오 안내 문서에 적힌 값. 파일이 바뀌면 불러오지 않음
   s.crossOrigin = 'anonymous';
   s.onload = () => {
     try { if (!Kakao.isInitialized()) Kakao.init(C.kakao); } catch (e) { return console.warn('카카오톡 공유를 준비하지 못했습니다.', e); }
