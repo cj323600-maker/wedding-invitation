@@ -142,7 +142,8 @@ button:disabled{opacity:.6}
 <section id="photo" style="background:#f1e9dc"><h2 class="rv">우리의 순간들</h2><div class="pics" id="pics" tabindex="0" role="group" aria-label="사진, 좌우로 넘겨 보기"></div><div class="row"><button id="prev">이전</button><span id="pn"></span><button id="next">다음</button></div></section>
 <svg class="twig" viewBox="0 0 220 100" aria-hidden="true"></svg>
 <section id="way"><h2 class="rv">오시는 길</h2><p class="rv sm" style="font-size:21px;margin:18px 0 2px">켄싱턴호텔 여의도 15층</p><p class="rv">서울 영등포구 국회대로76길 16</p><p class="sub rv">호텔 문의 <a href="tel:02-6670-7332" style="color:inherit">02-6670-7332</a> (~4)</p>
-<div class="row" style="margin-top:20px"><a class="btn" target="_blank" rel="noopener" href="https://map.naver.com/p/search/%EC%BC%84%EC%8B%B1%ED%84%B4%ED%98%B8%ED%85%94%20%EC%97%AC%EC%9D%98%EB%8F%84">네이버지도</a><a class="btn" href="tmap://search?name=%EC%BC%84%EC%8B%B1%ED%84%B4%ED%98%B8%ED%85%94%20%EC%97%AC%EC%9D%98%EB%8F%84">티맵</a><a class="btn" target="_blank" rel="noopener" href="https://map.kakao.com/link/search/%EC%BC%84%EC%8B%B1%ED%84%B4%ED%98%B8%ED%85%94%20%EC%97%AC%EC%9D%98%EB%8F%84">카카오맵</a></div>
+<div class="row" style="margin-top:20px"><a class="btn" target="_blank" rel="noopener" href="https://map.naver.com/p/search/%EC%BC%84%EC%8B%B1%ED%84%B4%ED%98%B8%ED%85%94%20%EC%97%AC%EC%9D%98%EB%8F%84">네이버지도</a><a class="btn" id="tmap" hidden>티맵</a><a class="btn" target="_blank" rel="noopener" href="https://map.kakao.com/link/search/%EC%BC%84%EC%8B%B1%ED%84%B4%ED%98%B8%ED%85%94%20%EC%97%AC%EC%9D%98%EB%8F%84">카카오맵</a></div>
+<p class="sub" id="tmapno" role="status" hidden style="margin:10px 0 0">티맵이 열리지 않으면 앱을 설치해 주세요.<br><a href="https://apps.apple.com/kr/app/tmap/id431589174" style="color:inherit">앱스토어에서 티맵 받기</a></p>
 <button id="copy" style="width:100%;margin-top:8px">주소 복사하기</button>
 <div class="how rv"><h3>지하철</h3><p>9호선 국회의사당역 1 · 2 · 3번 출구</p><p class="sub">출구에서 호텔까지 걸어서 약 5분</p></div>
 <div class="how rv"><h3>주차</h3><p>켄싱턴호텔 여의도 주차장, 하객 3시간 무료</p><p class="sub">혼잡할 때는 기계회관 주차장(호텔에서 걸어서 약 3분) 또는 여의도 한강공원 제3주차장으로 안내받으실 수 있습니다.</p></div></section>
@@ -229,6 +230,11 @@ const phones=list=>list.filter(p=>p.phone).map(p=>{
   c.append(g);return c});
 const guide=list=>{$('acc').replaceChildren(...accounts(list));$('tels').replaceChildren(...phones(list));$('heart').hidden=!$('acc').children.length;$('call').hidden=!$('tels').children.length;$('last').toggleAttribute('hidden',$('heart').hidden&&$('call').hidden)};
 const load=k=>fetch(API+'/info').then(r=>r.ok?r.json():Promise.reject()).then(j=>guide(j.people)).catch(()=>k&&setTimeout(load,3000,k-1));load(3);
+// 티맵은 폰 앱에서만 열리므로 PC에서는 버튼을 숨김. 안드로이드는 앱이 없으면 설치 화면으로, 아이폰은 열리지 않을 때 안내 문구를 보여 줌
+const aos=/Android/i.test(navigator.userAgent),ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1;
+if(aos||ios){const q='search?name='+encodeURIComponent('켄싱턴호텔 여의도'),t=$('tmap');t.hidden=false;
+  t.href=aos?`intent://${q}#Intent;scheme=tmap;package=com.skt.tmap.ku;S.browser_fallback_url=${encodeURIComponent('https://play.google.com/store/apps/details?id=com.skt.tmap.ku')};end`:'tmap://'+q;
+  if(ios)t.onclick=()=>setTimeout(()=>$('tmapno').hidden=document.hidden,2000)}
 cp('copy','서울 영등포구 국회대로76길 16');cp('link','https://cj323600-maker.github.io/wedding-invitation/');
 // 인트로: 하트와 타자 문구
 const cover=$('top'),end=()=>{$('intro').classList.add('out');document.body.classList.remove('lock');cover.classList.add('go');auto1()};
