@@ -108,7 +108,7 @@ input[type=text]{font:inherit;width:100%;height:48px;padding:0 14px;border:1px s
 button:disabled{opacity:.6}
 .dot{display:block;height:0;overflow:hidden}
 @media(max-height:660px){form{padding-top:18px}fieldset{margin-bottom:9px}}@media(max-height:610px){.end{box-shadow:0 -10px 16px -10px #3b323459}}
-@media(max-width:360px){nav a{font-size:14px}section{padding-inline:18px}.pics{margin-inline:-18px}form,#done,.end{padding-inline:16px}.end{margin-inline:-16px}.who{padding-left:14px;padding-right:10px;gap:6px}.who button,.who .btn{min-width:50px}}
+@media(max-width:360px){nav a{font-size:14px}section{padding-inline:18px}.pics{margin-inline:-18px}form,#done,.end{padding-inline:16px}.end{margin-inline:-16px}summary{padding-inline:14px}.who{padding-left:14px;padding-right:10px;gap:6px}.who button,.who .btn{min-width:50px}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <radialGradient id="pg" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="12.5"><stop stop-color="#dc93a7"/><stop offset=".3" stop-color="#f2cdd6"/><stop offset="1" stop-color="#fdf3f5"/></radialGradient>
@@ -185,7 +185,7 @@ let popped=false,busy=false,rid='';
 const open=()=>{popped=true;if(dlg.open)return;$('form').hidden=false;$('done').hidden=true;$('err').textContent='';sync();dlg.showModal();document.body.classList.add('lock')};
 dlg.onclose=()=>document.body.classList.remove('lock');$('open').onclick=open;$('x').onclick=$('ok').onclick=()=>dlg.close();
 dlg.onclick=e=>{if(e.target==dlg&&e.clientY<dlg.getBoundingClientRect().top)dlg.close()};
-$('form').onchange=sync;$('form').oninput=()=>rid='';
+$('form').onchange=sync;$('form').oninput=()=>{rid='';$('err').textContent=''}; // 고치면 이전 안내 문구를 지움
 document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{rid='';const i=$(b.dataset.t);i.value=Math.min(+i.max,Math.max(+i.min,(+i.value||0)+ +b.dataset.d))});
 $('form').onsubmit=async e=>{e.preventDefault();if(busy)return;const err=t=>$('err').textContent=t,name=$('nm').value.trim(),go=pick('go'),ad=+$('ad').value,ch=+$('ch-n').value,ok=(v,a)=>Number.isInteger(v)&&v>=a&&v<=20;
 if(!pick('side')){err('신랑측과 신부측 중에서 골라 주세요.');document.querySelector('[name=side]').focus();return}
