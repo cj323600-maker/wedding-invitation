@@ -12,146 +12,133 @@
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <script>if(!matchMedia('(prefers-reduced-motion:reduce)').matches)document.documentElement.classList.add('mo')</script>
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700&display=swap">
+<meta name="theme-color" content="#f8f6f6">
+<link rel="preload" href="fonts/serif-300.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/serif-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/serif.css">
 <style>
-:root{color-scheme:light;--bg:#faf7f1;--card:#fffdf9;--ink:#3b3430;--sub:#756a61;--line:#e3d9ca;--pink:#cf7f8f;--deep:#a94a60;--blue:#3f5f86}
+/* 색은 표지 사진에서 가져옴: 스튜디오 배경의 밝은 회색, 넥타이의 자줏빛 갈색, 꽃의 옅은 분홍 */
+:root{color-scheme:light;--bg:#f8f6f6;--card:#fff;--ink:#3b3234;--sub:#716467;--line:#e5dcdd;--tint:#f3e9eb;--pink:#d9a5b3;--deep:#8a4a5b;--blue:#4c6688;--red:#ad4456;--font:"Invitation Serif","AppleMyungjo",Batang,serif}
 *{box-sizing:border-box;min-width:0}
-html{background:#efe8db;scroll-padding-top:76px}.mo{scroll-behavior:smooth}
-body{margin:0;color:var(--ink);font:16.5px/1.85 "Nanum Myeongjo","AppleMyungjo",Batang,serif;word-break:keep-all;overflow-wrap:anywhere;overflow-x:clip}
+html{background:#ebe5e6;scroll-padding-top:76px}.mo{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font:400 16.5px/1.95 var(--font);word-break:keep-all;overflow-wrap:anywhere;overflow-x:clip;-webkit-text-size-adjust:100%}
 body.lock{overflow:hidden}
 main{max-width:480px;margin:auto;background:var(--bg);text-align:center;overflow:hidden}
-h1,h2,h3,.sm{font-family:"Nanum Myeongjo","AppleMyungjo",Batang,serif;letter-spacing:.03em;font-weight:400}
-h2{font-size:33px;line-height:1.3;margin:0}h3{font-size:20px;margin:0 0 6px}
+h1,h2,.sm{font-family:var(--font);font-weight:300;letter-spacing:.05em}
+h2{font-size:28px;line-height:1.45;margin:0}h3{font-size:18.5px;font-weight:400;letter-spacing:.03em;margin:0 0 4px}
 p{margin:0 0 10px;text-wrap:balance}.sub{color:var(--sub);font-size:15px}
-section{padding:72px 24px}
-button,.btn{font:inherit;font-size:15.5px;min-height:48px;padding:8px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;transition:transform .2s}
-button:active,.btn:active{transform:scale(.96)}
-.main{background:var(--deep);border-color:var(--deep);color:#fff;width:100%}
+section{padding:84px 26px}
+button,.btn{font:inherit;font-size:15.5px;line-height:1.5;min-height:48px;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;transition:transform .2s,border-color .2s}
+button:active,.btn:active{transform:scale(.97);border-color:var(--pink)}
+.main{background:var(--deep);border-color:var(--deep);color:#fff;width:100%;min-height:52px;font-size:16.5px;letter-spacing:.03em}
 :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 #dt:focus,#dh:focus{outline:0}
 [hidden]{display:none!important}
 /* 인트로 */
-#intro{position:fixed;inset:0;z-index:20;display:none;place-content:center;justify-items:center;background:linear-gradient(#eba3b5,#f7d5dc 70%,#fbeae6);color:#fff;transition:opacity 1s,visibility 1s}
+#intro{position:fixed;inset:0;z-index:20;display:none;place-content:center;justify-items:center;background:var(--bg);transition:opacity 1.1s,visibility 1.1s}
 .mo #intro{display:grid}.mo #intro.out{opacity:0;visibility:hidden}
-#intro svg{width:62px;animation:beat 1.5s ease-in-out infinite}
-#typed{font-size:21px;min-height:2em;margin:16px 0 0;color:#7a2c41}
-#skip{position:absolute;top:16px;right:16px;border:0;background:#a94a60;color:#fff}
-@keyframes beat{0%,45%,100%{transform:scale(1)}20%{transform:scale(1.15)}}
-/* 상단 메뉴 */
-#prog{position:fixed;top:0;left:0;width:100%;height:3px;background:var(--pink);transform:scaleX(0);transform-origin:0;z-index:6}
-nav{position:fixed;top:10px;left:50%;transform:translateX(-50%);width:min(456px,calc(100% - 20px));z-index:5;display:flex;padding:5px;border-radius:99px;background:var(--card);box-shadow:0 6px 22px -8px #5a40304d}
+#intro svg{width:40px;animation:beat 1.6s ease-in-out infinite}
+#typed{font-size:21px;min-height:2em;margin:20px 0 0}
+#skip{position:absolute;top:12px;right:12px;border:0;background:none;color:var(--sub);font-size:15px}
+@keyframes beat{0%,45%,100%{transform:scale(1)}20%{transform:scale(1.14)}}
+/* 상단 메뉴: 사진을 가리지 않도록 표지를 지난 뒤에 나타남 */
+#prog{position:fixed;top:0;left:0;width:100%;height:2px;background:var(--pink);transform:scaleX(0);transform-origin:0;z-index:6}
+nav{position:fixed;top:10px;left:50%;transform:translateX(-50%);width:min(456px,calc(100% - 20px));z-index:5;display:flex;padding:4px;border-radius:99px;background:#fff;box-shadow:0 8px 26px -12px #3b323455;transition:opacity .4s,translate .4s}
+nav.off:not(:focus-within){opacity:0;translate:0 -14px;pointer-events:none}
 nav a{flex:1;min-height:44px;display:grid;place-items:center;border-radius:99px;color:var(--sub);text-decoration:none;font-size:15px;white-space:nowrap;transition:background .4s,color .4s}
-nav a.on{background:#efe6d8;color:var(--ink);font-weight:700}
-/* 표지 */
-.cover{padding:0;position:relative;height:100vh;height:100svh;min-height:600px;max-height:940px;overflow:hidden;background:#c9d5df}
-.pic{position:absolute;inset:0}.pic svg,.pic img{width:100%;height:100%;object-fit:cover;object-position:72% 0;display:block}
-.mo .pic{transform:scale(1.14);transition:transform 3s cubic-bezier(.2,.7,.2,1)}.mo .go .pic{transform:none}
-.cover::after{content:"";position:absolute;inset:auto 0 0;height:33%;background:linear-gradient(#faf7f100,#faf7f1f2 34%,var(--bg) 60%)}
+nav a.on{background:var(--tint);color:var(--deep)}
+/* 표지: 사진은 자르거나 보정하지 않고 화면 너비에 맞춰 그대로 보여 줌 */
+.cover{padding:0;position:relative;height:100vh;height:100svh;min-height:540px;max-height:calc(min(100vw,480px)*1.5 + 226px);overflow:hidden}
+.pic{position:absolute;inset:0 0 auto}.pic img{display:block;width:100%;height:auto;aspect-ratio:1333/2000}
+.pic::after,.cover::after{content:"";position:absolute;inset:auto 0 0;pointer-events:none}
+.pic::after{height:20%;background:linear-gradient(#f8f6f600,var(--bg))}
+.cover::after{height:268px;background:linear-gradient(#f8f6f600,#f8f6f6eb 26%,var(--bg) 44%)}
 #petal{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
-.ttl{position:absolute;inset:auto 20px 34px;z-index:2}
-h1{font-size:clamp(34px,10.4vw,46px);line-height:1.25;margin:0 0 12px;color:#43262f}.ttl p{margin:0}
-.mo .ttl>*{opacity:0;transform:translateY(36px);transition:opacity 1.3s,transform 1.3s cubic-bezier(.2,.7,.2,1)}
-.mo .go .ttl>*{opacity:1;transform:none}.mo .ttl>:nth-child(2){transition-delay:.35s}.mo .ttl>:nth-child(3){transition-delay:.7s}
+.ttl{position:absolute;inset:auto 20px 34px;z-index:2}.ttl p{margin:0;line-height:1.8}
+.ttl .sm{font-size:17px;font-weight:400;color:var(--deep)}
+h1{font-size:clamp(34px,10.4vw,44px);line-height:1.35;margin:2px 0 10px}
+.mo .ttl>*{opacity:0;transform:translateY(18px);transition:opacity 1.3s,transform 1.3s cubic-bezier(.2,.7,.2,1)}
+.mo .go .ttl>*{opacity:1;transform:none}.mo .ttl>:nth-child(2){transition-delay:.25s}.mo .ttl>:nth-child(3){transition-delay:.5s}
 /* 화면에 들어오면 떠오름 */
-.mo .rv{opacity:0;transform:translateY(46px);transition:opacity 1s,transform 1.1s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--d,0)*.13s)}
-.mo .rv.l{transform:translateX(-46px)}.mo .rv.r{transform:translateX(46px)}.mo .rv.in{opacity:1;transform:none}
-.twig{display:block;overflow:visible;position:relative;height:96px;margin:0 0 -34px}.twig.r{transform:scaleX(-1);margin-left:auto}
-.twig .sw{transform-origin:0 60px}.mo .twig g.sw{animation:sway 6s ease-in-out infinite}
-.mo .twig use{transition:scale 1s cubic-bezier(.25,1.4,.45,1),opacity .6s;transition-delay:calc(var(--i)*.13s);scale:.1;opacity:0}.mo .twig.in use{scale:1;opacity:1}
-@keyframes sway{50%{transform:rotate(2.2deg)}}
-.knot{width:150px;display:block;margin:14px auto 26px;fill:none;stroke:var(--pink);stroke-width:1.8;stroke-linecap:round}
-.mo .knot path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2.2s .3s}.mo .knot.in path{stroke-dashoffset:0}
-.fam{border-top:1px solid var(--line);margin-top:34px;padding-top:26px}.fam b{font:22px "Nanum Myeongjo","AppleMyungjo",Batang,serif;margin-left:6px}
+.mo .rv{opacity:0;transform:translateY(18px);transition:opacity 1s,transform 1s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--d,0)*.13s)}.mo .rv.in{opacity:1;transform:none}
+/* 매화 가지: 화면에 들어오면 꽃이 차례로 핌 */
+.twig{display:block;overflow:visible;position:relative;width:min(66%,280px);margin:0 0 -56px}.twig.r{transform:scaleX(-1);margin-left:auto}
+.twig .sw{transform-origin:0 90px}.mo .twig .sw{animation:sway 7s ease-in-out infinite}
+.mo .twig use{transition:scale 1.1s cubic-bezier(.25,1.2,.45,1),opacity .7s;transition-delay:calc(var(--i)*.1s);scale:.2;opacity:0}.mo .twig.in use{scale:1;opacity:1}
+@keyframes sway{50%{transform:rotate(1.4deg)}}
+.letter{margin-top:30px}.letter+.letter{margin-top:24px}
+.fam{margin-top:44px}.fam p{margin:0}.fam b{font-weight:300;font-size:23px;letter-spacing:.05em;margin-left:8px}
 /* 달력 */
-.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));max-width:350px;margin:26px auto;padding:18px 0;border-block:1px solid var(--line)}
-.cal span{height:42px;display:grid;place-items:center}.cal .s{color:#b8404f}.cal .t{color:var(--blue)}
-.cal .day{position:relative;width:42px;justify-self:center;border-radius:50%;background:var(--deep);color:#fff}
-.mo .cal span{opacity:0;scale:.4;transition:opacity .4s,scale .5s cubic-bezier(.2,1.4,.4,1);transition-delay:calc(var(--i)*22ms)}.mo .cal.in span{opacity:1;scale:1}
-.mo .cal .day::after{content:"";position:absolute;inset:0;border:2px solid var(--deep);border-radius:50%;animation:ring 2.2s ease-out infinite}
-@keyframes ring{from{opacity:.8}to{opacity:0;transform:scale(1.9)}}
-.cnt{display:flex;justify-content:center;gap:10px;margin-bottom:18px}.cnt div{width:78px;padding:10px 0;border:1px solid var(--line);border-radius:12px;background:var(--card);line-height:1.35}
-.cnt b{display:block;font:29px "Nanum Myeongjo","AppleMyungjo",Batang,serif}.cnt span{font-size:14px;color:var(--sub)}
+#day{background:var(--card)}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));max-width:344px;margin:30px auto 34px}
+.cal span{height:43px;display:grid;place-items:center}.cal span:nth-child(-n+7){font-size:14.5px;color:var(--sub)}.cal .s,.cal .s:nth-child(n){color:var(--red)}.cal .t,.cal .t:nth-child(n){color:var(--blue)}
+.cal .day{width:43px;justify-self:center;border-radius:50%;background:var(--deep);color:#fff}
+.mo .cal span{opacity:0;transition:opacity .7s;transition-delay:calc(var(--i)*16ms)}.mo .cal.in span{opacity:1}
+.cnt{display:flex;justify-content:center;margin-top:8px}.cnt div{min-width:92px;padding:2px 14px;line-height:1.45}.cnt div+div{border-left:1px solid var(--line)}
+.cnt b{display:block;font-size:34px;font-weight:300;line-height:1.3}.cnt span{font-size:14.5px;color:var(--sub)}
 /* 사진 */
-.pics{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:28px -24px 14px;scrollbar-width:none}.pics::-webkit-scrollbar{display:none}
-.pics figure{flex:0 0 100%;margin:0;aspect-ratio:4/5;scroll-snap-align:center;background:#e9e0d1;display:grid;place-items:center;align-content:center;color:var(--sub)}
+.pics{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:28px -26px 14px;scrollbar-width:none}.pics::-webkit-scrollbar{display:none}
+.pics figure{flex:0 0 100%;margin:0;aspect-ratio:4/5;scroll-snap-align:center;background:var(--tint);display:grid;place-items:center;align-content:center;color:var(--sub)}
 .pics img{width:100%;height:100%;object-fit:cover}
 .row{display:flex;gap:8px;align-items:center}.row>*{flex:1}.row .btn{padding-inline:4px;white-space:nowrap}
-.how{text-align:left;border-top:1px dashed var(--line);margin-top:26px;padding-top:22px}.how p{margin:0 0 6px}
-/* 전통 창살 테두리 */
-.box{position:relative;border:1px solid #c9ab84;padding:38px 22px;background:var(--card)}.box::before{content:"";position:absolute;inset:6px;border:1px solid #dfcaa9;pointer-events:none}
-.box::after{content:"";position:absolute;inset:-1px;pointer-events:none;background:linear-gradient(#c9ab84,#c9ab84) 14px 0/1px 100%,linear-gradient(#c9ab84,#c9ab84) calc(100% - 14px) 0/1px 100%,linear-gradient(#c9ab84,#c9ab84) 0 14px/100% 1px,linear-gradient(#c9ab84,#c9ab84) 0 calc(100% - 14px)/100% 1px;background-repeat:no-repeat;-webkit-mask:conic-gradient(#000 0 0) 0 0/28px 28px,conic-gradient(#000 0 0) 100% 0/28px 28px,conic-gradient(#000 0 0) 0 100%/28px 28px,conic-gradient(#000 0 0) 100% 100%/28px 28px;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
-.box>*{position:relative;z-index:1}
-footer{padding:34px 24px 44px;background:#f1e9dc}footer p{margin:0 0 12px}
-details{border:1px solid var(--line);border-radius:14px;background:var(--card);text-align:left;margin-top:10px;overflow:hidden}
-summary{min-height:56px;padding:0 18px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
-summary::after{content:"";width:9px;height:9px;border:solid var(--sub);border-width:0 1.5px 1.5px 0;transform:translateY(-3px) rotate(45deg);transition:transform .3s}details[open] summary::after{transform:translateY(2px) rotate(225deg)}
+.how{text-align:left;border-top:1px solid var(--line);margin-top:28px;padding-top:24px}.how p{margin:0 0 4px;text-wrap:wrap}
+#rs{background:var(--tint)}#rs p{margin:16px 0 28px}
+details,.list{border:1px solid var(--line);border-radius:10px;background:var(--card);text-align:left;margin-top:10px;overflow:hidden}
+summary{min-height:60px;padding:0 20px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
+summary::after{content:"";width:8px;height:8px;border:solid var(--sub);border-width:0 1.3px 1.3px 0;transform:translateY(-3px) rotate(45deg);transition:transform .3s}details[open] summary::after{transform:translateY(2px) rotate(225deg)}
 summary:focus-visible{outline-offset:-3px}
-.who{display:flex;align-items:center;gap:10px;border-top:1px solid var(--line);padding:12px 18px;line-height:1.55}.who p{flex:1;margin:0}.who button{flex:none;min-width:76px}
-.no{white-space:nowrap}.tels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:24px}.tels>div:only-child{grid-column:1/-1;padding-inline:18px}.tels .sm{font-size:21px}.tels>div{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:18px 8px}.tels p{margin:0}.tels .row{gap:6px;margin-top:10px}.tels .btn{padding:8px 4px}
+.who{display:flex;align-items:center;gap:8px;border-top:1px solid var(--line);padding:13px 14px 13px 20px;line-height:1.6}.list .who:first-child{border-top:0}.who p{flex:1;margin:0;text-wrap:wrap}.who button,.who .btn{flex:none;min-width:58px;min-height:44px;padding:6px 10px;font-size:15px}
+.no{white-space:nowrap}.list{margin-top:26px}
+#call{padding-top:0}#heart[hidden]+#call{padding-top:84px}
+footer{padding:48px 24px 60px;background:var(--tint)}footer p{margin:0 0 16px}
 /* 참석 여부 창 */
-dialog{border:0;padding:0;margin:auto auto 0;width:min(480px,100%);max-width:none;max-height:calc(100dvh - 20px);overflow:auto;border-radius:24px 24px 0 0;background:var(--card);color:var(--ink)}
-dialog::backdrop{background:#3b343099}.mo dialog[open]{animation:up .6s cubic-bezier(.2,.9,.25,1)}@keyframes up{from{transform:translateY(100%)}}
-form,#done{padding:26px 22px max(16px,env(safe-area-inset-bottom,0px))}dialog h2{font-size:25px;text-align:center}dialog .sub{text-align:center;margin-bottom:14px}
-fieldset{border:0;padding:0;margin:0 0 13px}legend,.lab{display:block;padding:0;margin:0 0 4px;font-size:15px}
+dialog{border:0;padding:0;margin:auto auto 0;width:min(480px,100%);max-width:none;max-height:calc(100dvh - 20px);overflow:auto;border-radius:20px 20px 0 0;background:var(--card);color:var(--ink)}
+dialog::backdrop{background:#3b323480}.mo dialog[open]{animation:up .55s cubic-bezier(.2,.9,.25,1)}@keyframes up{from{transform:translateY(100%)}}
+form{padding:24px 22px 0}#done{padding:34px 22px max(22px,env(safe-area-inset-bottom,0px))}dialog h2{font-size:24px;text-align:center}dialog .sub{text-align:center;margin:2px 0 14px;line-height:1.7}
+fieldset{border:0;padding:0;margin:0 0 12px}legend,.lab{display:block;padding:0;margin:0 0 4px;font-size:15px;line-height:1.7;color:var(--sub)}
 .seg{display:flex;gap:8px}.seg label{flex:1;position:relative}.seg input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
-.seg span{display:grid;place-items:center;min-height:46px;border:1px solid var(--line);border-radius:12px;transition:background .25s}
+.seg span{display:grid;place-items:center;min-height:46px;border:1px solid var(--line);border-radius:8px;transition:background .25s,color .25s}
 .seg input:checked+span{background:var(--deep);border-color:var(--deep);color:#fff}.seg input:focus-visible+span{outline:3px solid var(--blue);outline-offset:2px}
-input[type=text]{font:inherit;width:100%;height:48px;padding:0 14px;border:1px solid #a89885;border-radius:12px;background:#fff;color:var(--ink)}
-.step{display:grid;grid-template-columns:46px minmax(0,1fr) 46px;border:1px solid var(--line);border-radius:12px}.step button{border:0;background:none;padding:0;font-size:22px;min-height:46px}
+input[type=text]{font:inherit;width:100%;height:48px;padding:0 14px;border:1px solid #94848a;border-radius:8px;background:#fff;color:var(--ink)}
+.step{display:grid;grid-template-columns:46px minmax(0,1fr) 46px;border:1px solid var(--line);border-radius:8px}.step button{border:0;background:none;padding:0;font-size:22px;min-height:46px}
 .step input{border:0;background:none;width:100%;text-align:center;font:inherit;font-size:18px;color:var(--ink);appearance:textfield}.step input::-webkit-inner-spin-button{appearance:none}
-#err{color:#a8152f;font-size:15px;line-height:1.5;min-height:1.5em;margin:0 0 6px;text-align:center}
-.end{display:flex;justify-content:center;margin-top:4px}.end button{border:0;background:none;color:var(--sub);padding:6px}
+#err{color:#a8152f;font-size:15px;line-height:1.5;margin:0;text-align:center}#err:not(:empty){margin-bottom:8px}
+/* 버튼 줄: 화면이 짧아 창을 스크롤해야 할 때도 항상 보임 */
+.end{position:sticky;bottom:0;margin:0 -22px;padding:4px 22px max(14px,env(safe-area-inset-bottom,0px));background:var(--card)}.end::before{content:"";position:absolute;inset:-12px 0 auto;height:12px;background:linear-gradient(#fff0,#fff);pointer-events:none}
+.end .row>button{min-height:52px}.end .main{flex:2.4}
 button:disabled{opacity:.6}
 .dot{display:block;height:0;overflow:hidden}
-@media(max-width:360px){nav a{font-size:14px}section{padding-inline:18px}.pics{margin-inline:-18px}form,#done{padding-inline:16px}}
+@media(max-height:660px){form{padding-top:18px}fieldset{margin-bottom:9px}}@media(max-height:610px){.end{box-shadow:0 -10px 16px -10px #3b323459}}
+@media(max-width:360px){nav a{font-size:14px}section{padding-inline:18px}.pics{margin-inline:-18px}form,#done,.end{padding-inline:16px}.end{margin-inline:-16px}.who{padding-left:14px;padding-right:10px;gap:6px}.who button,.who .btn{min-width:50px}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-<g id="f"><g fill="#f6b9c6" stroke="#d98799" stroke-width=".6"><circle id="p" cy="-7" r="5.4"/><use href="#p" transform="rotate(72)"/><use href="#p" transform="rotate(144)"/><use href="#p" transform="rotate(216)"/><use href="#p" transform="rotate(288)"/></g><circle r="4" fill="#fbdfe4"/><path stroke="#a94a60" stroke-width=".8" d="M0 0v-6M0 0l6-2M0 0l4 5M0 0l-4 5M0 0l-6-2"/><circle r="1.5" fill="#e6b04a"/></g>
-<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#b9cad8"/><stop offset=".5" stop-color="#f0dcd6"/><stop offset="1" stop-color="#faf0e2"/></linearGradient>
-<linearGradient id="ch" x2="0" y2="1"><stop stop-color="#e895a6"/><stop offset="1" stop-color="#c9607a"/></linearGradient>
-<linearGradient id="du" x2="1"><stop stop-color="#4c6f98"/><stop offset="1" stop-color="#2f4b6e"/></linearGradient></defs></svg>
-<div id="intro"><button id="skip">건너뛰기</button><svg viewBox="0 0 24 22" aria-hidden="true"><path fill="#fff" d="M12 21C5 15.500 1 11.800 1 7.200 1 3.800 3.600 1.500 6.500 1.500c2.200 0 4.200 1.200 5.500 3.300 1.300-2.100 3.300-3.300 5.500-3.300 2.900 0 5.500 2.300 5.500 5.700 0 4.600-4 8.300-11 13.800z"/></svg><p id="typed" class="sm" aria-label="이재준, 이유림 결혼합니다"></p></div>
+<radialGradient id="pg" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="12.5"><stop stop-color="#dc93a7"/><stop offset=".3" stop-color="#f2cdd6"/><stop offset="1" stop-color="#fdf3f5"/></radialGradient>
+<path id="pt" d="M0 0C-3.800-2-7-6-6-9.400-4.800-13 4.800-13 6-9.400 7-6 3.800-2 0 0z" fill="url(#pg)" stroke="#e6b3c0" stroke-width=".28"/>
+<g id="f"><use href="#pt"/><use href="#pt" transform="rotate(72)"/><use href="#pt" transform="rotate(144)"/><use href="#pt" transform="rotate(216)"/><use href="#pt" transform="rotate(288)"/><path stroke="#c98397" stroke-width=".32" stroke-linecap="round" d="M0 0L-.9-5.800M0 0L2.600-5.200M0 0L5-2.600M0 0L5.300 1.300M0 0L2.900 4.600M0 0L-1 5.200M0 0L-4.300 3.300M0 0L-5.400-.7M0 0L-3.800-4"/><path stroke="#c79a5e" stroke-width="1.1" stroke-linecap="round" d="M-.9-5.800h0M2.600-5.200h0M5-2.600h0M5.300 1.300h0M2.900 4.600h0M-1 5.200h0M-4.300 3.300h0M-5.400-.7h0M-3.800-4h0"/></g>
+<g id="bd"><path fill="#e3a5b5" d="M0 1C-4.200-.5-4.600-6 0-8.600 4.600-6 4.200-.5 0 1z"/><path fill="#f4d3db" d="M-.6-.6C-3-2.200-2.600-5.800-.3-7.600.2-5 .2-2.400-.6-.6z"/><path fill="#97776f" d="M-2.700-.8Q0 .8 2.700-.8 2 2.200 0 2.200T-2.700-.8z"/></g></defs></svg>
+<div id="intro"><button id="skip">건너뛰기</button><svg viewBox="0 0 24 22" aria-hidden="true"><path fill="#c98397" d="M12 21C5 15.500 1 11.800 1 7.200 1 3.800 3.600 1.500 6.500 1.500c2.200 0 4.200 1.200 5.500 3.300 1.300-2.100 3.300-3.300 5.500-3.300 2.900 0 5.500 2.300 5.500 5.700 0 4.600-4 8.300-11 13.800z"/></svg><p id="typed" class="sm" aria-label="이재준, 이유림 결혼합니다"></p></div>
 <div id="prog"></div>
-<nav aria-label="바로 가기"><a href="#top" class="on">메인</a><a href="#day">예식일</a><a href="#photo">사진</a><a href="#way">장소</a><a href="#rs">참석</a></nav>
-<main><header class="cover" id="top"><div class="pic" id="pic">
-<svg id="scene" viewBox="0 0 480 860" preserveAspectRatio="xMidYMid slice" role="img" aria-label="매화 아래 한복을 입은 신랑과 신부의 뒷모습">
-<path fill="url(#sky)" d="M-400 0h1280v860H-400z"/><circle cx="240" cy="262" r="104" fill="#fff8ea"/>
-<path fill="#c7cdd3" d="M-400 400Q-240 300-90 372 0 290 90 356 170 300 250 362 340 280 430 352 560 290 700 372q90-40 180 10v220H-400z"/>
-<path fill="#aebbc4" d="M-400 470Q-200 380-40 440 60 392 160 446 280 400 380 440 520 380 880 470v200H-400z"/>
-<g id="roof"><path fill="#5d5450" d="M-400 520V404Q-120 400 44 346q6 22 34 32Q-10 424-60 432V640H-400z"/><path fill="#453d3a" d="M-400 432Q-120 430 78 378q-4 12-20 19Q-100 452-400 456z"/><path fill="#a4604f" d="M-400 456Q-160 454 20 414l-4 12Q-160 468-400 470zM-16 430h20v190h-20z"/><path fill="#efe3cf" d="M-400 474Q-160 470-16 434v186H-400z"/><path stroke="#8d6a55" stroke-width="3" fill="none" d="M-120 470v150M-90 466v154M-60 460v160M-34 452v168M-120 510h104M-120 550h104M-120 590h104"/></g>
-<path fill="#d9cdb8" d="M-400 612q640-34 1280 0v248H-400z"/><path fill="#e8decb" d="M150 612q110-8 200 0l170 248H-10z"/>
-<ellipse cx="250" cy="640" rx="150" ry="13" fill="#b9aa92"/>
-<g id="duo"><path fill="url(#du)" d="M168 396q32-18 64 0 14 90 20 238-50 14-104 0 4-150 20-238z"/><path fill="#5b7fa8" d="M168 398q-22 40-26 118l24 8 12-90zM232 398q22 34 34 94l-18 16-22-70z"/><path fill="none" stroke="#2a4363" stroke-width="2" d="M200 396v244"/><path fill="none" stroke="#a94a60" stroke-width="5" d="M166 448q34 10 70 0"/><path fill="#a94a60" d="M196 452h6l4 58h-8z"/>
-<path fill="#f1d3bd" d="M188 372h24v24q-12 8-24 0z"/><circle cx="200" cy="360" r="20" fill="#2f2826"/><ellipse cx="200" cy="350" rx="50" ry="9" fill="#2a2422"/><path fill="#37302d" d="M182 349l4-37q14-6 28 0l4 37q-18 6-36 0z"/>
-<path fill="url(#ch)" d="M286 452q18-8 36 0 58 70 72 180-88 24-180 0 14-110 72-180z"/><path fill="none" stroke="#b34f69" stroke-width="1.6" d="M292 462q-34 80-44 174M304 460v180M316 462q34 80 44 174"/><path fill="#f3c66a" d="M215 622q90 24 178 0l2 10q-90 24-182 0z"/>
-<path fill="#fbf1df" d="M276 410q28-16 56 0l8 50q-36 12-72 0z"/><path fill="#f6e6cb" d="M278 410q-26 22-28 62l22 12 12-34zM330 410q26 26 26 68l-20 10-14-40z"/><path fill="#c9607a" d="M252 466l22 12-2 8-22-12zM356 472l-22 10 2 8 20-9z"/>
-<path fill="#f1d3bd" d="M294 390h20v20q-10 7-20 0z"/><circle cx="304" cy="380" r="19" fill="#2f2826"/><ellipse cx="304" cy="393" rx="13" ry="9" fill="#241e1c"/><path stroke="#e6b04a" stroke-width="4" stroke-linecap="round" d="M282 393h44"/><circle cx="327" cy="393" r="4" fill="#c9607a"/><path fill="#a94a60" d="M294 362q10-10 20 0l-2 6h-16z"/>
-<path fill="#f1d3bd" d="M250 484q10-6 18 0 4 10-6 14-12 0-12-14z"/></g>
-<g fill="none" stroke="#5b463b" stroke-linecap="round"><path stroke-width="13" d="M520 60Q430 70 372 126"/><path stroke-width="7" d="M374 124Q300 176 222 160M440 80Q380 40 312 52"/><path stroke-width="4" d="M300 164q-20 22-50 30M410 98q20 60-6 106M344 50q-12-18-34-26"/></g><g id="cf"></g></svg></div>
+<nav class="off" aria-label="바로 가기"><a href="#top" class="on">메인</a><a href="#day">예식일</a><a href="#photo">사진</a><a href="#way">장소</a><a href="#rs">참석</a></nav>
+<main><header class="cover" id="top"><div class="pic"><img src="photos/cover.webp" width="1333" height="2000" alt="신랑 이재준과 신부 이유림" fetchpriority="high"></div>
 <canvas id="petal" aria-hidden="true"></canvas>
-<div class="ttl"><p class="sm" style="font-size:19px;color:#a94a60">저희 결혼합니다</p><h1>이재준 · 이유림</h1><p>2027년 3월 27일 토요일 오후 1시<br>켄싱턴호텔 여의도 15층</p></div></header>
-<svg class="twig" viewBox="0 0 220 100" aria-hidden="true"></svg>
+<div class="ttl"><p class="sm">저희 결혼합니다</p><h1>이재준 · 이유림</h1><p>2027년 3월 27일 토요일 오후 1시<br>켄싱턴호텔 여의도 15층</p></div></header>
+<svg class="twig" viewBox="0 0 280 130" aria-hidden="true"></svg>
 <section><h2 class="rv">초대합니다</h2>
-<svg class="knot rv" viewBox="0 0 150 74" aria-hidden="true"><path pathLength="1" d="M4 20h54M146 20H92M75 20C62 2 50 10 58 20s10 14 17 0c7-14 9-20 17-10s-4 28-17 10zM75 24v18M67 42h16l-3 8H70zM71 50v20M75 50v22M79 50v20"/></svg>
-<p class="rv">봄이 오는 길목에서<br>서로의 손을 잡고<br>같은 곳을 바라보며 걸어가려 합니다.</p><p class="rv" style="--d:1;margin-top:26px">저희 두 사람의 새로운 시작을<br>따뜻한 마음으로 축복해 주시면<br>더없는 기쁨으로 간직하겠습니다.</p>
-<div class="fam"><p class="rv l">이창국 · 박남이의 장남 <b>이재준</b></p><p class="rv r">이정석 · 김세라의 장녀 <b>이유림</b></p></div></section>
-<svg class="twig r" viewBox="0 0 220 100" aria-hidden="true"></svg>
+<p class="rv letter">봄이 오는 길목에서<br>서로의 손을 잡고<br>같은 곳을 바라보며 걸어가려 합니다.</p><p class="rv letter" style="--d:1">저희 두 사람의 새로운 시작을<br>따뜻한 마음으로 축복해 주시면<br>더없는 기쁨으로 간직하겠습니다.</p>
+<div class="fam"><p class="rv">이창국 · 박남이의 장남 <b>이재준</b></p><p class="rv" style="--d:1">이정석 · 김세라의 장녀 <b>이유림</b></p></div></section>
 <section id="day"><h2 class="rv">2027년 3월 27일</h2><p class="rv" style="margin-top:8px">토요일 오후 1시</p><div class="cal" id="cal"></div>
 <p id="dday" class="rv">결혼식까지</p><div class="cnt rv" id="cnt"><div><b id="cd">0</b><span>일</span></div><div><b id="chh">0</b><span>시간</span></div><div><b id="cm">0</b><span>분</span></div></div></section>
-<section id="photo" style="background:#f1e9dc"><h2 class="rv">우리의 순간들</h2><div class="pics" id="pics" tabindex="0" role="group" aria-label="사진, 좌우로 넘겨 보기"></div><div class="row"><button id="prev">이전</button><span id="pn"></span><button id="next">다음</button></div></section>
-<svg class="twig" viewBox="0 0 220 100" aria-hidden="true"></svg>
-<section id="way"><h2 class="rv">오시는 길</h2><p class="rv sm" style="font-size:21px;margin:18px 0 2px">켄싱턴호텔 여의도 15층</p><p class="rv">서울 영등포구 국회대로76길 16</p><p class="sub rv">호텔 문의 <a href="tel:02-6670-7332" style="color:inherit">02-6670-7332</a> (~4)</p>
+<section id="photo"><h2 class="rv">우리의 순간들</h2><div class="pics" id="pics" tabindex="0" role="group" aria-label="사진, 좌우로 넘겨 보기"></div><div class="row"><button id="prev">이전</button><span id="pn"></span><button id="next">다음</button></div></section>
+<svg class="twig r" viewBox="0 0 280 130" aria-hidden="true"></svg>
+<section id="way"><h2 class="rv">오시는 길</h2><p class="rv sm" style="font-size:20px;font-weight:400;margin:22px 0 0">켄싱턴호텔 여의도 15층</p><p class="rv">서울 영등포구 국회대로76길 16</p><p class="sub rv">호텔 문의 <a href="tel:02-6670-7332" style="color:inherit">02-6670-7332</a> (~4)</p>
 <div class="row" style="margin-top:20px"><a class="btn" target="_blank" rel="noopener" href="https://map.naver.com/p/search/%EC%BC%84%EC%8B%B1%ED%84%B4%ED%98%B8%ED%85%94%20%EC%97%AC%EC%9D%98%EB%8F%84">네이버지도</a><a class="btn" id="tmap" hidden>티맵</a><a class="btn" target="_blank" rel="noopener" href="https://map.kakao.com/link/search/%EC%BC%84%EC%8B%B1%ED%84%B4%ED%98%B8%ED%85%94%20%EC%97%AC%EC%9D%98%EB%8F%84">카카오맵</a></div>
 <p class="sub" id="tmapno" role="status" hidden style="margin:10px 0 0">티맵이 열리지 않으면 앱을 설치해 주세요.<br><a href="https://apps.apple.com/kr/app/tmap/id431589174" style="color:inherit">앱스토어에서 티맵 받기</a></p>
 <button id="copy" style="width:100%;margin-top:8px">주소 복사하기</button>
 <div class="how rv"><h3>지하철</h3><p>9호선 국회의사당역 1 · 2 · 3번 출구</p><p class="sub">출구에서 호텔까지 걸어서 약 5분</p></div>
 <div class="how rv"><h3>주차</h3><p>켄싱턴호텔 여의도 주차장, 하객 3시간 무료</p><p class="sub">혼잡할 때는 기계회관 주차장(호텔에서 걸어서 약 3분) 또는 여의도 한강공원 제3주차장으로 안내받으실 수 있습니다.</p></div></section>
-<section id="rs"><div class="box rv"><h2 style="font-size:27px">함께해 주실 건가요?</h2><p style="margin:14px 0 20px">자리와 식사를 정성껏 준비하겠습니다.<br>참석 여부를 미리 알려 주시면 감사하겠습니다.</p><button class="main" id="open">참석 여부 전하기</button></div></section>
-<svg class="twig r" id="last" hidden viewBox="0 0 220 100" aria-hidden="true"></svg>
+<section id="rs"><div class="rv"><h2>함께해 주실 건가요?</h2><p>자리와 식사를 정성껏 준비하겠습니다.<br>참석 여부를 미리 알려 주시면 감사하겠습니다.</p><button class="main" id="open">참석 여부 전하기</button></div></section>
 <section id="heart" hidden><h2 class="rv">마음 전하실 곳</h2><p class="sub rv" style="margin:14px 0 22px">참석이 어려우신 분들을 위해<br>계좌번호를 함께 적어 두었습니다.</p><div id="acc"></div></section>
-<section id="call" hidden><h2 class="rv">연락하기</h2><div class="tels" id="tels"></div></section>
-<footer><p class="sm" style="font-size:20px">이재준 · 이유림</p><button id="link">청첩장 링크 복사</button></footer></main>
+<section id="call" hidden><h2 class="rv">연락하기</h2><div class="list" id="tels"></div></section>
+<footer><p class="sm" style="font-size:21px">이재준 · 이유림</p><button id="link">청첩장 링크 복사</button></footer></main>
 <dialog id="dlg" aria-labelledby="dt"><form id="form" novalidate><h2 id="dt" tabindex="-1" autofocus>참석 여부를 알려 주세요</h2><p class="sub">3월 27일 토요일 오후 1시<span class="dot"> · </span><span style="white-space:nowrap">켄싱턴호텔 여의도 15층</span></p>
 <fieldset><legend>어느 분의 하객이신가요?</legend><div class="seg"><label><input type="radio" name="side" value="신랑측"><span>신랑측</span></label><label><input type="radio" name="side" value="신부측"><span>신부측</span></label></div></fieldset>
 <fieldset><legend>참석하시나요?</legend><div class="seg"><label><input type="radio" name="go" value="참석" checked><span>참석</span></label><label><input type="radio" name="go" value="불참"><span>불참</span></label></div></fieldset>
@@ -159,17 +146,16 @@ button:disabled{opacity:.6}
 <div id="more"><fieldset class="row"><div><label class="lab" for="ad">어른 (본인 포함)</label><div class="step"><button type="button" data-t="ad" data-d="-1" aria-label="어른 줄이기">−</button><input type="number" id="ad" value="1" min="1" max="20" inputmode="numeric"><button type="button" data-t="ad" data-d="1" aria-label="어른 늘리기">+</button></div></div>
 <div><label class="lab" for="ch-n">어린이</label><div class="step"><button type="button" data-t="ch-n" data-d="-1" aria-label="어린이 줄이기">−</button><input type="number" id="ch-n" value="0" min="0" max="20" inputmode="numeric"><button type="button" data-t="ch-n" data-d="1" aria-label="어린이 늘리기">+</button></div></div></fieldset>
 <fieldset><legend>식사하시나요?</legend><div class="seg"><label><input type="radio" name="meal" value="식사함" checked><span>식사함</span></label><label><input type="radio" name="meal" value="식사 안 함"><span>식사 안 함</span></label></div></fieldset></div>
-<p id="err" role="alert"></p><button class="main" id="send">회신 보내기</button><div class="end"><button type="button" id="x">닫기</button></div></form>
+<div class="end"><p id="err" role="alert"></p><div class="row"><button type="button" id="x">닫기</button><button class="main" id="send">회신 보내기</button></div></div></form>
 <div id="done" hidden style="text-align:center"><h2 tabindex="-1" id="dh">감사합니다</h2><p id="msg" style="margin:14px 0 22px"></p><button class="main" id="ok">확인</button></div></dialog>
 <script src="config.js"></script>
 <script>{
 const $=i=>document.getElementById(i),C=window.INVITE,API=location.hostname=='127.0.0.1'?'http://127.0.0.1:8787':C.api,mo=document.documentElement.classList.contains('mo');
-const use=(x,y,s,i)=>`<g transform="translate(${x} ${y}) rotate(${i*41}) scale(${s})"><use href="#f" style="--i:${i}"/></g>`;
-$('cf').innerHTML=[[222,160,1.3],[250,166,1],[276,172,1.5],[306,160,1.1],[334,150,1.5],[362,132,1.2],[384,112,1.6],[418,94,1.2],[448,78,1.6],[312,52,1.3],[338,48,1],[366,50,1.5],[398,62,1.1],[250,194,1.1],[272,188,.8],[312,26,.9],[416,130,1.2],[420,164,1.5],[406,204,1.1],[440,110,1],[466,56,1.2]].map((a,i)=>use(...a,i)).join('');
-for(const t of document.querySelectorAll('.twig'))t.innerHTML='<g class="sw"><path d="M-6 72C40 66 76 42 124 44S180 34 206 20M54 58C64 40 78 32 96 24M122 44C136 58 150 66 172 68" fill="none" stroke="#5b463b" stroke-width="3" stroke-linecap="round"/>'+[[96,24,1],[78,36,.8],[118,44,1.2],[146,60,.8],[172,68,1.1],[178,32,.9],[206,20,1.2],[30,66,.8]].map((a,i)=>use(...a,i)).join('')+'</g>';
-// 사진: config.js에 파일 이름이 있으면 그림 대신 사진을 보여 줌
+// 매화 가지: [가로, 세로, 크기, 각도, 봉오리 여부]
+const buds=[[262,17,.95,42,1],[213,14,.8,-8,1],[232,34,1.150,14],[186,40,1.5,-20],[206,66,.85,118,1],[151,54,1.050,30],[166,84,1,136,1],[119,31,.9,-14,1],[125,70,1.550,8],[92,56,.95,-32],[100,98,1.100,52],[64,100,.8,150,1],[56,76,1.250,-10]].reverse();
+for(const t of document.querySelectorAll('.twig'))t.innerHTML='<g class="sw"><g fill="none" stroke="#94786f" stroke-linecap="round"><path stroke-width="3" d="M-10 100C18 96 40 84 66 77"/><path stroke-width="2.200" d="M64 77.500C92 69 118 66 146 57"/><path stroke-width="1.500" d="M144 57.600C176 47 212 46 260 19"/><path stroke-width="1.200" d="M96 68C104 54 110 44 118 34M182 47C194 36 204 26 212 17M76 75C84 86 92 92 100 98M34 89C46 94 56 98 63 99M128 63C142 72 156 80 165 83M176 48C188 56 198 62 205 65"/></g>'+buds.map(([x,y,s,a,b],i)=>`<g transform="translate(${x} ${y}) rotate(${a}) scale(${s})"><use href="#${b?'bd':'f'}" style="--i:${i}"/></g>`).join('')+'</g>';
+// 사진: config.js에 적은 파일을 보여 줌
 const img=(s,a)=>{const e=new Image();e.alt=a;e.src=s;return e};
-if(C.cover){const e=img(C.cover,'신랑 이재준과 신부 이유림');e.onload=()=>$('pic').replaceChildren(e)}
 const N=C.photos.length;if(!N){$('photo').hidden=true;document.querySelector('nav a[href="#photo"]').remove()}
 for(let i=0;i<N;i++){const f=document.createElement('figure');const e=img(C.photos[i],`사진 ${i+1}`);e.loading='lazy';f.append(e);$('pics').append(f)}
 const pics=$('pics'),at=()=>Math.round(pics.scrollLeft/pics.clientWidth),show=i=>pics.scrollTo({left:((i+N)%N)*pics.clientWidth,behavior:mo?'smooth':'auto'}),num=()=>$('pn').textContent=`${at()+1} / ${N}`;num();
@@ -186,12 +172,12 @@ const tick=()=>{const m=Math.max(0,Math.floor((WED-Date.now())/6e4)),n=Math.roun
 // 스크롤 모션, 상단 메뉴 표시
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
 document.querySelectorAll('.rv,.cal,.twig').forEach(e=>io.observe(e));
-const links=[...document.querySelectorAll('nav a')],spots=links.map(a=>$(a.hash.slice(1)));
-const onS=()=>{const h=document.documentElement,mx=h.scrollHeight-innerHeight;$('prog').style.transform=`scaleX(${mx>0?scrollY/mx:0})`;let k=0;spots.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight*.45)k=i});links.forEach((a,i)=>a.classList.toggle('on',i==k))};addEventListener('scroll',onS,{passive:true});onS();
+const bar=document.querySelector('nav'),links=[...bar.children],spots=links.map(a=>$(a.hash.slice(1)));
+const onS=()=>{const h=document.documentElement,mx=h.scrollHeight-innerHeight;$('prog').style.transform=`scaleX(${mx>0?scrollY/mx:0})`;let k=0;spots.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight*.45)k=i});links.forEach((a,i)=>a.classList.toggle('on',i==k));bar.classList.toggle('off',$('top').getBoundingClientRect().bottom>innerHeight*.5)};addEventListener('scroll',onS,{passive:true});onS();
 // 꽃잎
 if(mo){const cv=$('petal'),x=cv.getContext('2d');let W,H,on=true,raf;const size=()=>{const r=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*r;cv.height=H*r;x.setTransform(r,0,0,r,0,0)};size();
-const mk=y=>({x:Math.random()*W*1.2,y,r:3+Math.random()*4,v:.4+Math.random()*.7,t:Math.random()*6});const P=Array.from({length:34},()=>mk(Math.random()*H));
-const draw=()=>{x.clearRect(0,0,W,H);for(const p of P){p.y+=p.v;p.t+=.02;p.x+=Math.sin(p.t)*.5-.25;if(p.y>H+9)Object.assign(p,mk(-9));x.save();x.translate(p.x,p.y);x.rotate(p.t);x.fillStyle='#f4b6c4e6';x.beginPath();x.ellipse(0,0,p.r,p.r*.58,0,0,6.3);x.fill();x.restore()}if(on)raf=requestAnimationFrame(draw)};
+const mk=y=>({x:Math.random()*W*1.2,y,r:3+Math.random()*4,v:.4+Math.random()*.7,t:Math.random()*6});const P=Array.from({length:18},()=>mk(Math.random()*H));
+const draw=()=>{x.clearRect(0,0,W,H);for(const p of P){p.y+=p.v;p.t+=.02;p.x+=Math.sin(p.t)*.5-.25;if(p.y>H+9)Object.assign(p,mk(-9));x.save();x.translate(p.x,p.y);x.rotate(p.t);x.fillStyle='#efc1cde0';x.beginPath();x.ellipse(0,0,p.r,p.r*.58,0,0,6.3);x.fill();x.restore()}if(on)raf=requestAnimationFrame(draw)};
 const cro=new ResizeObserver(size);cro.observe(cv);const cio=new IntersectionObserver(e=>{on=e.at(-1).isIntersecting;cancelAnimationFrame(raf);if(on)draw()});cio.observe(cv)}
 // 참석 여부 창
 const dlg=$('dlg'),pick=k=>document.querySelector(`[name=${k}]:checked`)?.value,sync=()=>$('more').hidden=pick('go')=='불참';
@@ -225,10 +211,10 @@ const accounts=list=>['신랑측','신부측'].flatMap(sd=>{
     b.ariaLabel=p.role+' 계좌번호 복사';b.onclick=()=>copy(b,`${p.bank} ${p.account} ${p.name}`,'복사됨');w.append(t,b);d.append(w)}
   return[d]});
 const phones=list=>list.filter(p=>p.phone).map(p=>{
-  const c=el('div'),g=el('div','row');c.append(el('p','sub',p.role),el('p','sm',p.name),el('p','',p.phone));
-  for(const[k,x]of[['tel:','전화'],['sms:','문자']]){const a=el('a','btn',x);a.href=k+p.phone.replace(/[^0-9+]/g,'');a.ariaLabel=`${p.role} ${p.name}에게 ${x}`;g.append(a)}
-  c.append(g);return c});
-const guide=list=>{$('acc').replaceChildren(...accounts(list));$('tels').replaceChildren(...phones(list));$('heart').hidden=!$('acc').children.length;$('call').hidden=!$('tels').children.length;$('last').toggleAttribute('hidden',$('heart').hidden&&$('call').hidden)};
+  const c=el('div','who'),t=el('p');t.append(el('span','sub',p.role+' '+p.name),el('br'),el('span','no',p.phone));c.append(t);
+  for(const[k,x]of[['tel:','전화'],['sms:','문자']]){const a=el('a','btn',x);a.href=k+p.phone.replace(/[^0-9+]/g,'');a.ariaLabel=`${p.role} ${p.name}에게 ${x}`;c.append(a)}
+  return c});
+const guide=list=>{$('acc').replaceChildren(...accounts(list));$('tels').replaceChildren(...phones(list));$('heart').hidden=!$('acc').children.length;$('call').hidden=!$('tels').children.length};
 const load=k=>fetch(API+'/info').then(r=>r.ok?r.json():Promise.reject()).then(j=>guide(j.people)).catch(()=>k&&setTimeout(load,3000,k-1));load(3);
 // 티맵은 폰 앱에서만 열리므로 PC에서는 버튼을 숨김. 안드로이드는 앱이 없으면 설치 화면으로, 아이폰은 열리지 않을 때 안내 문구를 보여 줌
 const aos=/Android/i.test(navigator.userAgent),ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1;
