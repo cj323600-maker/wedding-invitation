@@ -1,10 +1,21 @@
 /**
  * 청첩장 참석 회신을 이 구글 시트에 저장합니다.
- * 처음 한 번 'setup' 함수를 실행하면 '회신'과 '집계' 탭이 만들어집니다.
+ * 처음 한 번 'setup' 함수를 실행하면 '집계', '회신', '안내' 탭이 만들어집니다.
+ * '안내' 탭에 적은 은행 · 계좌번호 · 전화번호는 청첩장에 그대로 나옵니다. 빈칸인 분은 나오지 않습니다.
  * 집계와 명단은 이 시트를 가진 계정(공유한 사람 포함)만 볼 수 있습니다.
  */
 const 제목줄 = ['접수시각', '구분', '성함', '참석여부', '식사여부', '어른', '어린이', '중복확인', '회신번호'];
 const 최대회신수 = 3000; // 장난 회신으로 시트가 넘치지 않도록 제한
+
+const 안내표 = [
+  ['구분', '관계', '성함', '은행', '계좌번호', '전화번호'],
+  ['신랑측', '신랑', '이재준', '', '', ''],
+  ['신랑측', '신랑 아버지', '이창국', '', '', ''],
+  ['신랑측', '신랑 어머니', '박남이', '', '', ''],
+  ['신부측', '신부', '이유림', '', '', ''],
+  ['신부측', '신부 아버지', '이정석', '', '', ''],
+  ['신부측', '신부 어머니', '김세라', '', '', '']
+];
 
 function setup() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
@@ -13,6 +24,13 @@ function setup() {
   if (r.getLastRow() === 0) {
     r.getRange(1, 1, 1, 제목줄.length).setValues([제목줄]).setFontWeight('bold');
     r.setFrozenRows(1);
+  }
+  const a = ss.getSheetByName('안내') || ss.insertSheet('안내');
+  if (a.getLastRow() === 0) {
+    a.getRange('A:F').setNumberFormat('@'); // 번호 맨 앞의 0이 지워지지 않도록 글자로 저장
+    a.getRange(1, 1, 안내표.length, 6).setValues(안내표);
+    a.getRange('A1:F1').setFontWeight('bold');
+    a.setFrozenRows(1);
   }
   const s = ss.getSheetByName('집계') || ss.insertSheet('집계', 0);
   s.getRange(1, 1, 5, 7).setValues(집계표());
@@ -80,4 +98,14 @@ function doPost(e) {
 // 같은 구분, 같은 성함(띄어쓰기 무시)이 둘 이상이면 표시. 합계에서는 빼지 않습니다.
 function 중복식(n) {
   return `=IF(SUMPRODUCT((B$2:B$5000=B${n})*(SUBSTITUTE(C$2:C$5000," ","")=SUBSTITUTE(C${n}," ","")))>1,"중복 의심","")`;
+}
+
+// 청첩장에 보여 줄 계좌번호 · 전화번호만 돌려줍니다. 하객 회신은 내보내지 않습니다.
+function doGet() {
+  const a = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('안내');
+  const people = a.getDataRange().getDisplayValues().slice(1).map(r => {
+    const [side, role, name, bank, account, phone] = r.map(x => String(x).trim());
+    return { side, role, name, bank, account, phone };
+  }).filter(p => p.name && (p.account || p.phone));
+  return ContentService.createTextOutput(JSON.stringify({ people })).setMimeType(ContentService.MimeType.JSON);
 }
