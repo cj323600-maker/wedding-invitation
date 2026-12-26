@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>모바일 청첩장 시안</title>
+<meta name="claude:search" content="켄싱턴호텔 여의도에서 열리는 결혼식의 모바일 청첩장 시안. 참석 여부 팝업에서 신랑측·신부측, 인원, 식사 여부를 입력하고 아래에서 예시 인원 집계를 본다. 벚꽃 가지와 아치 창 그림이 있는 분홍빛 청첩장. wedding invitation, RSVP.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&display=swap">
+<style>
+:root{color-scheme:light;--bg:#fffafa;--pink:#f9dde1;--ink:#3b2430;--sub:#75545f;--wine:#8e2747;--line:#e7c3ca}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--pink)}
+body{margin:0;background:var(--pink);color:var(--ink);font:17px/1.75 "Gowun Dodum","Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+main{max-width:480px;margin:auto;background:var(--bg);text-align:center}
+section{padding:60px 24px}
+h1,h2,.serif{font-family:"Gowun Batang","AppleMyungjo",Batang,serif}
+h1{font-size:clamp(28px,8.4vw,36px);line-height:1.3;margin:0 0 12px}
+h2{font-size:25px;line-height:1.35;margin:0 0 20px}
+p{margin:0 0 12px}.sub{color:var(--sub);font-size:15px}
+.cover{padding:0 0 44px;background:var(--pink)}.cover svg{display:block;width:100%}
+.cover div{padding:26px 24px 0}
+.tint{background:var(--pink)}
+button,.btn{font:inherit;font-size:16px;min-height:48px;padding:10px 18px;border-radius:8px;border:1px solid var(--wine);background:transparent;color:var(--wine);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.main{background:var(--wine);color:#fff}
+:focus-visible{outline:3px solid #d9627f;outline-offset:2px}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px 0;margin:0 auto 22px;max-width:360px}
+.cal span{height:42px;display:grid;place-items:center}.cal .sun{color:#c0354f}
+.cal .day{background:var(--wine);color:#fff;border-radius:50%;width:42px;justify-self:center}
+.dday{font-size:21px;color:var(--wine);margin:0}
+.pics{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -24px 16px;padding:0 24px;scroll-padding:24px}
+.pics figure{flex:0 0 82%;scroll-snap-align:center;margin:0;aspect-ratio:4/5;border-radius:8px;display:grid;place-items:center;align-content:center;color:var(--sub);background:var(--pink)}
+.pics svg{width:90px}
+dialog{border:0;padding:0;border-radius:14px;width:min(440px,calc(100vw - 24px));max-height:calc(100dvh - 24px);color:var(--ink);background:var(--bg);overflow:auto}
+dialog::backdrop{background:#3b2430a8}
+form,#done{padding:26px 22px 18px}dialog h2{margin-bottom:6px;text-align:center}dialog .sub{text-align:center}
+fieldset{border:0;padding:0;margin:0 0 16px}legend,.lab{padding:0;margin:0 0 6px;font-size:15px;display:block}
+.seg{display:flex;gap:8px}.seg label{flex:1;position:relative}
+.seg input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+.seg span{display:grid;place-items:center;min-height:46px;border:1px solid var(--line);border-radius:8px}
+.seg input:checked+span{background:var(--wine);color:#fff;border-color:var(--wine)}
+.seg input:focus-visible+span{outline:3px solid #d9627f;outline-offset:2px}
+input[type=text]{font:inherit;width:100%;height:48px;border:1px solid #b98c97;border-radius:8px;padding:0 14px;background:#fff;color:var(--ink)}
+.step{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;border:1px solid var(--line);border-radius:8px}
+.step button{border:0;padding:0;font-size:22px;min-height:46px}
+.step input{border:0;background:transparent;text-align:center;font:inherit;font-size:18px;width:100%;color:var(--ink);appearance:textfield}
+.step input::-webkit-inner-spin-button{appearance:none}
+#err{color:#b3142f;min-height:1.6em;margin:0 0 6px;font-size:15px}
+.close{display:flex;justify-content:space-between;margin-top:8px}.close button{border:0;font-size:15px;padding:8px;color:var(--sub)}
+[hidden]{display:none!important}
+.host{background:var(--ink);color:#fff}.host .sub{color:#efcfd6}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:0 0 24px;font-variant-numeric:tabular-nums}
+th,td{padding:10px 3px;border-bottom:1px solid #7b5c69;text-align:right;font-weight:400}th:first-child,td:first-child{text-align:left}
+tfoot td{font-size:19px;color:#ffc6d2;border:0}.dup{color:#ffc6d2;display:block;font-size:13px}
+footer{padding:28px 24px;background:var(--pink)}footer p{margin:0}
+</style></head><body><main>
+<header class="cover">
+<svg viewBox="0 0 480 440" role="img" aria-label="벚꽃 가지 너머 한강이 보이는 아치 창">
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#f4a9b8"/><stop offset="1" stop-color="#fff0e6"/></linearGradient>
+<linearGradient id="riv" x2="0" y2="1"><stop stop-color="#f7cfcf"/><stop offset="1" stop-color="#c98a9f"/></linearGradient>
+<clipPath id="arch"><path d="M95 440V195a145 145 0 0 1 290 0v245z"/></clipPath>
+<g id="f"><g fill="#fff3f5" stroke="#efa9b8" stroke-width=".7"><path id="pt" d="M0 0C-10-5-9-16-3-18L0-15 3-18C9-16 10-5 0 0"/><use href="#pt" transform="rotate(72)"/><use href="#pt" transform="rotate(144)"/><use href="#pt" transform="rotate(216)"/><use href="#pt" transform="rotate(288)"/></g><circle r="3.4" fill="#d9627f"/></g></defs>
+<path fill="#fffafa" d="M80 440V195a160 160 0 0 1 320 0v245z"/>
+<g clip-path="url(#arch)"><path fill="url(#sky)" d="M95 40h290v400H95z"/><circle cx="292" cy="168" r="36" fill="#fff8ee"/>
+<path fill="#e7a3b3" d="M95 290q50-50 105-22 48-52 98-6 45-30 87 8v60H95z"/>
+<path fill="#c97f96" d="M95 312q70-34 140-8 80-28 150 4v26H95z"/>
+<path fill="url(#riv)" d="M95 326h290v114H95z"/>
+<g fill="none" stroke="#fff0ee" stroke-width="3" stroke-linecap="round" opacity=".8"><path d="M262 346h62M250 364h88M270 382h52M244 402h96"/></g>
+<path fill="#8e5468" d="M95 318h290v7H95zM130 325h7v18h-7zM190 325h7v18h-7zM250 325h7v18h-7zM310 325h7v18h-7zM365 325h7v18h-7z"/></g>
+<path fill="none" stroke="#c98a9f" stroke-width="2" d="M95 440V195a145 145 0 0 1 290 0v245"/>
+<g fill="none" stroke="#6d4250" stroke-linecap="round"><path stroke-width="9" d="M-10 62Q80 50 150 96"/><path stroke-width="5" d="M146 94Q205 122 262 112M70 58Q110 24 168 32M95 66Q100 130 142 160"/><path stroke-width="8" d="M490 330Q430 345 392 398"/><path stroke-width="4" d="M440 344Q405 330 372 344"/></g><g id="fl"></g></svg>
+<div><h1>[신랑 이름]<br>[신부 이름]</h1><p>2027년 3월 27일 토요일 오후 1시<br>켄싱턴호텔 여의도</p></div></header>
+<section><h2>저희 결혼합니다</h2><p>서로의 하루를 가장 먼저 묻던 두 사람이<br>이제 같은 집에서 하루를 시작하려 합니다.</p><p>봄이 오는 여의도에서 약속하는 자리에<br>함께해 주시면 큰 기쁨이겠습니다.</p>
+<p class="serif" style="margin:30px 0 0">[신랑 부모님 성함]의 [아들] [신랑 이름]<br>[신부 부모님 성함]의 [딸] [신부 이름]</p></section>
+<section class="tint"><h2>2027년 3월</h2><div class="cal" id="cal"></div><p>토요일 오후 1시 ~ 3시</p><p class="dday serif" id="dday"></p></section>
+<section><h2>사진첩</h2><div class="pics" id="pics" tabindex="0" aria-label="사진첩"></div><div class="row"><button id="prev">이전 사진</button><button id="next">다음 사진</button></div></section>
+<section class="tint"><h2>오시는 길</h2><p class="serif" style="font-size:20px">켄싱턴호텔 여의도 [홀 이름 · 층]</p><p>서울 영등포구 국회대로76길 16</p>
+<div class="row"><a class="btn" target="_blank" rel="noopener" href="https://map.naver.com/p/search/켄싱턴호텔 여의도">네이버 지도</a><a class="btn" target="_blank" rel="noopener" href="https://map.kakao.com/?q=켄싱턴호텔 여의도">카카오맵</a></div>
+<button id="copy" style="width:100%;margin:8px 0 18px">주소 복사</button><p class="sub">[지하철 · 셔틀 · 하객 주차 안내: 호텔 확인 후 기재]</p></section>
+<section><h2>참석 여부를 알려 주세요</h2><p>자리와 식사를 정성껏 준비하겠습니다.<br>2027년 3월 13일 토요일까지 부탁드립니다.</p><button class="main" id="open" style="width:100%;margin-top:10px">참석 여부 전하기</button></section>
+<section class="host"><h2>인원 집계 미리보기</h2><p class="sub">신랑 · 신부만 보는 화면으로, 실제 청첩장에는 나오지 않습니다. 아래는 예시 회신이며 팝업으로 보내면 바로 더해집니다.</p>
+<table><thead><tr><th>구분</th><th>어른</th><th>어린이</th><th>참석</th><th>식사</th></tr></thead><tbody id="sum"></tbody><tfoot id="tot"></tfoot></table>
+<table><thead><tr><th>회신</th><th>어른</th><th>어린이</th><th>식사</th></tr></thead><tbody id="list"></tbody></table></section>
+<footer><p class="sub">시안입니다. 회신은 저장되거나 전송되지 않으며, 새로 열면 사라집니다.</p></footer></main>
+<dialog id="dlg" aria-labelledby="dt"><form id="form" novalidate><h2 id="dt">참석 여부를 알려 주세요</h2><p class="sub">3월 27일 토요일 오후 1시 · 켄싱턴호텔 여의도</p>
+<fieldset><legend>어느 분의 하객이신가요?</legend><div class="seg"><label><input type="radio" name="side" id="s1" value="신랑측" checked><span>신랑측</span></label><label><input type="radio" name="side" id="s2" value="신부측"><span>신부측</span></label></div></fieldset>
+<fieldset><legend>참석하시나요?</legend><div class="seg"><label><input type="radio" name="go" id="g1" value="1" checked><span>참석</span></label><label><input type="radio" name="go" id="g2" value="0"><span>불참</span></label></div></fieldset>
+<fieldset><label class="lab" for="nm">성함</label><input type="text" id="nm" maxlength="20" autocomplete="name"></fieldset>
+<div id="more"><fieldset class="row"><div><label class="lab" for="ad">어른 (본인 포함)</label><div class="step"><button type="button" data-t="ad" data-d="-1" aria-label="어른 줄이기">−</button><input type="number" id="ad" value="1" min="1" max="20" inputmode="numeric"><button type="button" data-t="ad" data-d="1" aria-label="어른 늘리기">+</button></div></div>
+<div><label class="lab" for="ch">어린이</label><div class="step"><button type="button" data-t="ch" data-d="-1" aria-label="어린이 줄이기">−</button><input type="number" id="ch" value="0" min="0" max="20" inputmode="numeric"><button type="button" data-t="ch" data-d="1" aria-label="어린이 늘리기">+</button></div></div></fieldset>
+<fieldset><legend>식사하시나요?</legend><div class="seg"><label><input type="radio" name="meal" id="m1" value="1" checked><span>식사함</span></label><label><input type="radio" name="meal" id="m2" value="0"><span>식사 안 함</span></label></div></fieldset></div>
+<p id="err" role="alert"></p><button class="main" style="width:100%">회신 보내기</button><div class="close"><button type="button" id="today">오늘 하루 보지 않기</button><button type="button" id="x">닫기</button></div></form>
+<div id="done" hidden><h2 tabindex="-1" id="dh">감사합니다</h2><p id="msg" style="text-align:center"></p><p class="sub">시안이라 실제로 전송되지는 않았습니다.</p><button class="main" id="ok" style="width:100%">확인</button></div></dialog>
+<script>{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+$('fl').innerHTML=[[20,58,1.2],[52,44,.9],[82,66,1.3],[118,30,1],[165,32,1.3],[142,52,.7],[112,104,1],[142,160,1.2],[126,136,.8],[150,96,1.4],[186,112,1],[222,120,1.2],[262,112,1],[35,82,.8],[200,92,.7],[462,334,1.2],[430,350,1.4],[402,374,1],[392,400,1.2],[372,344,1],[405,332,.8],[446,370,.9]].map(([x,y,s],i)=>`<use href="#f" transform="translate(${x} ${y}) rotate(${i*37}) scale(${s})"/>`).join('')+[[250,180],[215,230],[320,250],[170,290],[290,310],[60,250],[430,200]].map(([x,y],i)=>`<ellipse cx="${x}" cy="${y}" rx="7" ry="4" fill="#fff3f5" transform="rotate(${i*50} ${x} ${y})"/>`).join('');
+const first=new Date(Date.UTC(2027,2,1)).getUTCDay();
+$('cal').innerHTML=[...'일월화수목금토'].map((d,i)=>`<span class="${i?'':'sun'}">${d}</span>`).join('')+'<span></span>'.repeat(first)+Array.from({length:31},(_,i)=>`<span class="${i+1==27?'day':(first+i)%7?'':'sun'}">${i+1}</span>`).join('');
+const today=new Date(Date.now()+324e5).toISOString().slice(0,10); // 한국 시각 기준 날짜
+const n=Math.round((Date.UTC(2027,2,27)-Date.parse(today))/864e5);
+$('dday').textContent=n>0?`결혼식까지 ${n}일 남았습니다`:n?'함께해 주셔서 감사합니다':'오늘 결혼합니다';
+$('pics').innerHTML=[1,2,3,4].map(i=>`<figure><svg viewBox="-20 -20 40 40" aria-hidden="true"><use href="#f"/></svg><span>사진 ${i} 자리</span></figure>`).join('');
+const mv=d=>$('pics').scrollBy({left:d*$('pics').firstElementChild.offsetWidth,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+$('prev').onclick=()=>mv(-1);$('next').onclick=()=>mv(1);
+$('pics').onkeydown=e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();mv(d)}};
+$('copy').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText('서울 영등포구 국회대로76길 16');b.textContent='주소를 복사했습니다'}catch{b.textContent='주소를 길게 눌러 복사해 주세요'}};
+// 집계: 불참은 0명, 식사는 식사하는 일행 전체 인원
+const rows=[['신랑측','예시 하객 1',1,2,1,1],['신랑측','예시 하객 2',1,1,0,0],['신부측','예시 하객 3',1,2,0,1],['신부측','예시 하객 4',0,0,0,0]].map(([side,name,go,ad,ch,meal])=>({side,name,go,ad,ch,meal}));
+const eat=r=>r.meal?r.ad+r.ch:0,key=r=>r.side+r.name.replace(/\s/g,'');
+const draw=()=>{const line=(t,a)=>{const s=f=>a.reduce((x,r)=>x+f(r),0);return`<tr><td>${t}</td><td>${s(r=>r.ad)}</td><td>${s(r=>r.ch)}</td><td>${s(r=>r.ad+r.ch)}</td><td>${s(eat)}</td></tr>`};
+$('sum').innerHTML=['신랑측','신부측'].map(t=>line(t,rows.filter(r=>r.side==t))).join('');$('tot').innerHTML=line('합계',rows);
+$('list').innerHTML=rows.map(r=>`<tr><td>${esc(r.name)} · ${r.side}${r.go?'':' · 불참'}${rows.filter(q=>key(q)==key(r)).length>1?'<span class="dup">중복 의심, 합계에는 모두 포함</span>':''}</td><td>${r.ad}</td><td>${r.ch}</td><td>${eat(r)}</td></tr>`).join('')};draw();
+const dlg=$('dlg'),pick=k=>document.querySelector(`[name=${k}]:checked`).value;
+const show=()=>{if(dlg.open)return;$('form').hidden=false;$('done').hidden=true;$('err').textContent='';sync();dlg.showModal()};
+const sync=()=>$('more').hidden=pick('go')=='0';
+$('form').onchange=sync;$('open').onclick=show;$('x').onclick=$('ok').onclick=()=>dlg.close();
+dlg.onclick=e=>{if(e.target==dlg&&(e.clientY<dlg.getBoundingClientRect().top||e.clientY>dlg.getBoundingClientRect().bottom||e.clientX<dlg.getBoundingClientRect().left||e.clientX>dlg.getBoundingClientRect().right))dlg.close()};
+$('today').onclick=()=>{try{localStorage.setItem('rsvp-hide',today)}catch{}dlg.close()};
+document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{const i=$(b.dataset.t);i.value=Math.min(+i.max,Math.max(+i.min,(+i.value||0)+ +b.dataset.d));i.dispatchEvent(new Event('input',{bubbles:true}))});
+$('form').onsubmit=e=>{e.preventDefault();const name=$('nm').value.trim(),go=+pick('go'),ad=+$('ad').value,ch=+$('ch').value,ok=(v,a)=>Number.isInteger(v)&&v>=a&&v<=20;
+if(!name){$('err').textContent='성함을 입력해 주세요.';$('nm').focus();return}
+if(go&&(!ok(ad,1)||$('ch').value===''||!ok(ch,0))){$('err').textContent='어른은 1~20명, 어린이는 0~20명으로 입력해 주세요.';return}
+rows.push({side:pick('side'),name,go,ad:go?ad:0,ch:go?ch:0,meal:go?+pick('meal'):0});draw();
+$('msg').textContent=go?`${name}님, 총 ${ad+ch}명 참석으로 확인했습니다.`:`${name}님, 마음만으로도 감사합니다.`;
+$('form').reset();sync();$('form').hidden=true;$('done').hidden=false;$('dh').focus()};
+let hide;try{hide=localStorage.getItem('rsvp-hide')}catch{}
+if(hide!=today)setTimeout(show,1500);
+}</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body></html>
