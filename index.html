@@ -80,7 +80,7 @@ h1{font-size:clamp(34px,10.4vw,44px);line-height:1.35;margin:2px 0 10px}
 .pics figure{flex:0 0 100%;margin:0;aspect-ratio:4/5;scroll-snap-align:center;background:var(--tint);display:grid;place-items:center;align-content:center;color:var(--sub)}
 .pics img{width:100%;height:100%;object-fit:cover}
 .row{display:flex;gap:8px;align-items:center}.row>*{flex:1}.row .btn{padding-inline:4px;white-space:nowrap}
-.how{text-align:left;border-top:1px solid var(--line);margin-top:28px;padding-top:24px}.how p{margin:0 0 4px;text-wrap:wrap}
+.how{text-align:left;border-top:1px solid var(--line);margin-top:28px;padding-top:24px}.how p{margin:0 0 4px;text-wrap:pretty}
 #rs{background:var(--tint)}#rs p{margin:16px 0 28px}
 details,.list{border:1px solid var(--line);border-radius:10px;background:var(--card);text-align:left;margin-top:10px;overflow:hidden}
 summary{min-height:60px;padding:0 20px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
@@ -91,7 +91,7 @@ summary:focus-visible{outline-offset:-3px}
 #call{padding-top:0}#heart[hidden]+#call{padding-top:84px}
 footer{padding:48px 24px 60px;background:var(--tint)}footer p{margin:0 0 16px}
 /* 참석 여부 창 */
-dialog{border:0;padding:0;margin:auto auto 0;width:min(480px,100%);max-width:none;max-height:calc(100dvh - 20px);overflow:auto;border-radius:20px 20px 0 0;background:var(--card);color:var(--ink)}
+dialog{border:0;padding:0;margin:auto auto 0;width:min(480px,100%);max-width:none;max-height:calc(100dvh - 20px);overflow:auto;scroll-padding:16px 0 90px;border-radius:20px 20px 0 0;background:var(--card);color:var(--ink)}
 dialog::backdrop{background:#3b323480}.mo dialog[open]{animation:up .55s cubic-bezier(.2,.9,.25,1)}@keyframes up{from{transform:translateY(100%)}}
 form{padding:24px 22px 0}#done{padding:34px 22px max(22px,env(safe-area-inset-bottom,0px))}dialog h2{font-size:24px;text-align:center}dialog .sub{text-align:center;margin:2px 0 14px;line-height:1.7}
 fieldset{border:0;padding:0;margin:0 0 12px}legend,.lab{display:block;padding:0;margin:0 0 4px;font-size:15px;line-height:1.7;color:var(--sub)}
@@ -133,8 +133,8 @@ button:disabled{opacity:.6}
 <div class="row" style="margin-top:20px"><a class="btn" target="_blank" rel="noopener" href="https://map.naver.com/p/search/%EC%BC%84%EC%8B%B1%ED%84%B4%ED%98%B8%ED%85%94%20%EC%97%AC%EC%9D%98%EB%8F%84">네이버지도</a><a class="btn" id="tmap" hidden>티맵</a><a class="btn" target="_blank" rel="noopener" href="https://map.kakao.com/link/search/%EC%BC%84%EC%8B%B1%ED%84%B4%ED%98%B8%ED%85%94%20%EC%97%AC%EC%9D%98%EB%8F%84">카카오맵</a></div>
 <p class="sub" id="tmapno" role="status" hidden style="margin:10px 0 0">티맵이 열리지 않으면 앱을 설치해 주세요.<br><a href="https://apps.apple.com/kr/app/tmap/id431589174" style="color:inherit">앱스토어에서 티맵 받기</a></p>
 <button id="copy" style="width:100%;margin-top:8px">주소 복사하기</button>
-<div class="how rv"><h3>지하철</h3><p>9호선 국회의사당역 1 · 2 · 3번 출구</p><p class="sub">출구에서 호텔까지 걸어서 약 5분</p></div>
-<div class="how rv"><h3>주차</h3><p>켄싱턴호텔 여의도 주차장, 하객 3시간 무료</p><p class="sub">혼잡할 때는 기계회관 주차장(호텔에서 걸어서 약 3분) 또는 여의도 한강공원 제3주차장으로 안내받으실 수 있습니다.</p></div></section>
+<div class="how rv"><h3>지하철</h3><p>9호선 국회의사당역 1 · 2 · 3번 출구</p><p class="sub">출구에서 호텔까지 걸어서 <span class="no">약 5분</span></p></div>
+<div class="how rv"><h3>주차</h3><p>켄싱턴호텔 여의도 주차장, 하객 <span class="no">3시간 무료</span></p><p class="sub">혼잡할 때는 기계회관 주차장(호텔에서 걸어서 <span class="no">약 3분)</span> 또는 여의도 한강공원 제3주차장으로 <span class="no">안내받으실 수 있습니다.</span></p></div></section>
 <section id="rs"><div class="rv"><h2>함께해 주실 건가요?</h2><p>자리와 식사를 정성껏 준비하겠습니다.<br>참석 여부를 미리 알려 주시면 감사하겠습니다.</p><button class="main" id="open">참석 여부 전하기</button></div></section>
 <section id="heart" hidden><h2 class="rv">마음 전하실 곳</h2><p class="sub rv" style="margin:14px 0 22px">참석이 어려우신 분들을 위해<br>계좌번호를 함께 적어 두었습니다.</p><div id="acc"></div></section>
 <section id="call" hidden><h2 class="rv">연락하기</h2><div class="list" id="tels"></div></section>
@@ -186,7 +186,9 @@ const open=()=>{popped=true;if(dlg.open)return;$('form').hidden=false;$('done').
 dlg.onclose=()=>document.body.classList.remove('lock');$('open').onclick=open;$('x').onclick=$('ok').onclick=()=>dlg.close();
 dlg.onclick=e=>{if(e.target==dlg&&e.clientY<dlg.getBoundingClientRect().top)dlg.close()};
 $('form').onchange=sync;$('form').oninput=()=>{rid='';$('err').textContent=''}; // 고치면 이전 안내 문구를 지움
-document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{rid='';const i=$(b.dataset.t);i.value=Math.min(+i.max,Math.max(+i.min,(+i.value||0)+ +b.dataset.d))});
+// 자판이 올라와 화면이 짧아지면, 적고 있는 칸을 아래 버튼 줄에 가리지 않는 자리로 올림
+addEventListener('resize',()=>{const e=document.activeElement;if($('form').contains(e)&&e.matches('input:not([type=radio])'))e.scrollIntoView({block:'center'})});
+document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{rid='';$('err').textContent='';const i=$(b.dataset.t);i.value=Math.min(+i.max,Math.max(+i.min,(+i.value||0)+ +b.dataset.d))});
 $('form').onsubmit=async e=>{e.preventDefault();if(busy)return;const err=t=>$('err').textContent=t,name=$('nm').value.trim(),go=pick('go'),ad=+$('ad').value,ch=+$('ch-n').value,ok=(v,a)=>Number.isInteger(v)&&v>=a&&v<=20;
 if(!pick('side')){err('신랑측과 신부측 중에서 골라 주세요.');document.querySelector('[name=side]').focus();return}
 if(!name){err('성함을 입력해 주세요.');$('nm').focus();return}
