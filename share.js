@@ -2,7 +2,7 @@
 // config.js의 kakao에 JavaScript 키가 있고 카카오 도구를 불러왔을 때만 버튼이 나옵니다.
 // 사진, 제목, 버튼으로 된 카드로 가므로 대화방에 주소가 보이지 않습니다.
 window.kakaoShare = (button, say) => {
-  const C = window.INVITE || {}, home = 'https://cj323600-maker.github.io/wedding-invitation/';
+  const C = window.INVITE || {}, home = 'https://jaejun-yourim.pages.dev/';
   if (!C.kakao || !button) return;
   const s = document.createElement('script');
   s.src = 'https://t1.kakaocdn.net/kakao_js_sdk/2.8.5/kakao.min.js';
