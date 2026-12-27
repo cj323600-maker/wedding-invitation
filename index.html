@@ -5,9 +5,9 @@
 <meta name="description" content="2027년 3월 27일 토요일 오후 1시, 켄싱턴호텔 여의도 15층">
 <!-- 카카오톡 · 문자로 링크를 보냈을 때 나오는 사진과 문구 -->
 <meta property="og:type" content="website"><meta property="og:locale" content="ko_KR">
-<meta property="og:url" content="https://jaejun-yourim.pages.dev/?0327">
+<meta property="og:url" content="https://jaejun-yourim.pages.dev/?270327">
 <meta property="og:title" content="이재준 ♥ 이유림 결혼합니다">
-<meta property="og:description" content="2027년 3월 27일 토요일 오후 1시&#10;켄싱턴호텔 여의도 15층">
+<meta property="og:description" content="2027년 3월 27일 토요일 오후 1시 예식 켄싱턴호텔 여의도 15층">
 <meta property="og:image" content="https://jaejun-yourim.pages.dev/photos/card-wide.jpg">
 <meta property="og:image:width" content="1600"><meta property="og:image:height" content="800">
 <meta name="twitter:card" content="summary_large_image">
@@ -109,17 +109,21 @@ h1{font-size:clamp(49px,15.4vw,72px);line-height:1.14;letter-spacing:.01em;white
 
 /* 사진첩: 한 장씩 넘어가고 아래 필름 띠가 따라감. 사진은 자르지 않고, 남는 곳이 있을 때만(gap) 같은 사진을 흐리게 깔아 채움
    다음 사진(next)은 화면 밖에 미리 그려 두어 넘어갈 때 멈칫하지 않게 함 */
-.gal{margin:30px -24px 0;background:#2b2522}.stage{position:relative;aspect-ratio:var(--r,.8);max-height:78svh;width:100%;overflow:hidden;background:#2b2522;touch-action:pan-y;cursor:zoom-in;-webkit-user-select:none;user-select:none}
+.gal{margin:30px -24px 0}.stage{position:relative;aspect-ratio:var(--r,.8);max-height:78svh;width:100%;overflow:hidden;background:var(--ph);touch-action:pan-y;cursor:zoom-in;-webkit-user-select:none;user-select:none}
 #slides{position:absolute;inset:0}.stage figure{position:absolute;inset:0;margin:0;overflow:hidden;visibility:hidden;transition:transform .55s cubic-bezier(.7,0,.2,1)}.stage .on,.stage .was,.stage .next{visibility:visible;will-change:transform}.stage .on{z-index:1}
-.stage .gap::before{content:"";position:absolute;inset:-90px;background:var(--s) center/cover;filter:blur(38px) brightness(.86) saturate(1.1)}
+.stage .gap{background:var(--bg)}
 .stage figure::after{content:"";position:absolute;inset:0;background:var(--s) center/cover}.stage .gap::after{background:var(--s) center/contain no-repeat}.stage img{position:absolute;inset:0;z-index:1;width:100%;height:100%;object-fit:contain}.stage img:not([src]),#track img:not([src]){visibility:hidden}
 .arr{position:absolute;top:50%;left:2px;z-index:3;width:48px;height:72px;padding:0;border:0;background:none;color:#fff;filter:drop-shadow(0 1px 3px rgb(0 0 0/.5));transform:translateY(-50%)}.arr:active{transform:translateY(-50%) scale(.94)}#gn{left:auto;right:2px}
 .arr svg{width:20px;height:38px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .num{position:absolute;right:12px;bottom:14px;z-index:3;padding:3px 10px;border-radius:999px;background:rgb(40 32 28/.6);color:#fff;font-size:14px;font-variant-numeric:tabular-nums}
 #gplay{position:absolute;left:6px;bottom:6px;z-index:3;width:44px;height:44px;padding:0;border:0;background:none;color:#fff}#gplay svg{width:30px;height:30px;padding:8px;border-radius:50%;background:rgb(40 32 28/.6);fill:currentColor}#gplay .go,#gplay.stop .st{display:none}#gplay.stop .go{display:block}
-.film{position:relative;overflow-x:auto;scrollbar-width:none}.film::-webkit-scrollbar{display:none}
-#thumbs{position:relative;display:flex;gap:5px;width:max-content;min-width:100%;padding:19px 8px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='8'%3E%3Crect x='4' width='10' height='8' rx='2' fill='%23faf7f1'/%3E%3C/svg%3E") 0 6px/18px 8px repeat-x,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='8'%3E%3Crect x='4' width='10' height='8' rx='2' fill='%23faf7f1'/%3E%3C/svg%3E") 0 calc(100% - 6px)/18px 8px repeat-x #2b2522}
-#thumbs button{flex:none;height:72px;min-height:0;aspect-ratio:var(--r);padding:0;border:0;border-radius:2px;overflow:hidden;background:#463d38;opacity:.5;transition:opacity .3s}#thumbs .on{opacity:1;box-shadow:0 0 0 2px #fffdf9}#thumbs button:focus-visible{opacity:1;outline-color:#fff;outline-offset:-3px}
+.film{overflow-x:auto;scrollbar-width:none}.film::-webkit-scrollbar{display:none}
+#thumbs{position:relative;display:flex;gap:8px;width:max-content;min-width:100%;padding:14px 24px 6px}
+#thumbs button{flex:none;height:66px;min-height:0;aspect-ratio:var(--r);padding:0;border:0;border-radius:4px;overflow:hidden;background:var(--ph);opacity:.5;transition:opacity .3s}#thumbs .on{opacity:1;box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--pink)}#thumbs button:focus-visible{opacity:1}
+/* 아직 넣은 사진이 없을 때 보이는 빈 앨범 한 장 */
+#blank{position:relative;display:grid;place-content:center;justify-items:center;gap:14px;aspect-ratio:1;margin-top:30px;border:1px solid var(--line);border-radius:4px;background:var(--card);box-shadow:0 18px 34px -26px rgb(90 70 40/.6);color:var(--mute)}
+#blank i{position:absolute;width:44px;height:44px;background:#f1d9d6;clip-path:polygon(0 0,100% 0,0 100%)}#blank i:nth-of-type(1){top:20px;left:20px}#blank i:nth-of-type(2){top:20px;right:20px;transform:rotate(90deg)}#blank i:nth-of-type(3){right:20px;bottom:20px;transform:rotate(180deg)}#blank i:nth-of-type(4){bottom:20px;left:20px;transform:rotate(270deg)}
+#blank svg{width:46px;height:46px;overflow:visible}.js #blank:not(.ok) p{visibility:hidden}
 #thumbs img,#wall img,.mid img{display:block;width:100%;height:100%;object-fit:cover}
 /* 펼쳐 보기: 세 줄로 나눠 원래 비율 그대로 놓음 */
 #wall{display:flex;gap:6px;margin:14px -14px 0}#wall>div{flex:1 1 0;display:flex;flex-direction:column;gap:6px}#wall button{display:block;width:100%;min-height:0;aspect-ratio:var(--r);padding:0;border:0;border-radius:3px;overflow:hidden;background:var(--ph);cursor:zoom-in}
@@ -221,7 +225,7 @@ dialog{border:0;padding:0;background:var(--card);color:var(--ink)}
 
 <div id="intro" role="dialog" aria-label="인트로"><button id="skip" aria-label="인트로 건너뛰기">SKIP →</button><div class="ib"><svg class="hrt" aria-hidden="true"><use href="#hrt"/></svg><p id="typed" aria-label="이재준, 이유림 결혼합니다."></p></div><p id="iwhen">2027년 3월 27일 토요일 오후 1시<br>켄싱턴호텔 여의도 15층</p></div>
 <div id="bar" aria-hidden="true"></div>
-<nav class="off" aria-label="청첩장 메뉴"><i id="pill" aria-hidden="true"></i><a href="#top">메인</a><a href="#day">예식일</a><a href="#photo" hidden>사진</a><a href="#way">장소</a><a href="#book" hidden>방명록</a><a href="#rs">참석</a></nav>
+<nav class="off" aria-label="청첩장 메뉴"><i id="pill" aria-hidden="true"></i><a href="#top">메인</a><a href="#day">예식일</a><a href="#photo">사진</a><a href="#way">장소</a><a href="#book" hidden>방명록</a><a href="#rs">참석</a></nav>
 
 <main><header class="cover" id="top"><div class="pic"><img src="photos/cover.webp" width="1333" height="2000" alt="신랑 이재준과 신부 이유림" fetchpriority="high"></div><canvas id="snow" aria-hidden="true"></canvas>
 <div class="ttl"><p class="t">이재준 · 이유림</p><h1 aria-label="우리, 결혼합니다"><span>우리,</span> <span>결혼합니다</span></h1><p class="drow"><span>2027년</span> <span>3월 27일</span> <span>토요일</span></p><p class="drow"><span>오후 1시</span> <span>켄싱턴호텔 여의도 15층</span></p></div></header>
@@ -236,9 +240,10 @@ dialog{border:0;padding:0;background:var(--card);color:var(--ink)}
 <section id="day"><span class="en rv" aria-hidden="true">예식일</span><h2 class="rv" style="--d:1">2027년 3월 27일</h2><p class="big t rv" style="--d:2">토요일 오후 1시</p><div class="cal" id="cal" role="img" aria-label="2027년 3월 달력, 27일 토요일에 표시"></div>
 <div class="cnt rv z" id="cnt" style="--d:1"><div><b id="cd">0</b><small>일</small></div><div><b id="chh">0</b><small>시간</small></div><div><b id="cm">0</b><small>분</small></div></div><p class="rv" style="--d:2" id="ddmsg"></p></section>
 
-<section id="photo" hidden><span class="en rv" aria-hidden="true">사진</span><h2 class="rv" style="--d:1">우리의 순간들</h2>
-<div class="gal rv" style="--d:2"><div class="stage" id="stage" tabindex="0" role="button" aria-label="지금 사진 크게 보기"><div id="slides"></div><button class="arr" id="gp" aria-label="이전 사진"><svg viewBox="0 0 22 40" aria-hidden="true"><path d="M18 3L4 20l14 17"/></svg></button><button class="arr" id="gn" aria-label="다음 사진"><svg viewBox="0 0 22 40" aria-hidden="true"><path d="M4 3l14 17L4 37"/></svg></button><button id="gplay" aria-label="사진 넘기기 멈춤"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="st" d="M6 4h4v16H6zM14 4h4v16h-4z"/><path class="go" d="M7 4l13 8-13 8z"/></svg></button><span class="num" id="gnum"></span></div><div class="film" id="film"><div id="thumbs"></div></div></div>
-<div id="wall" hidden></div><button id="spread" aria-expanded="false" aria-controls="wall"></button></section>
+<section id="photo"><span class="en rv" aria-hidden="true">사진</span><h2 class="rv" style="--d:1">우리의 순간들</h2>
+<div id="blank" class="rv" style="--d:2"><i></i><i></i><i></i><i></i><svg viewBox="-10 -10 20 20" aria-hidden="true"><use href="#fl-p" x="-10" y="-10" width="20" height="20"/></svg><p>사진을 준비하고 있습니다.</p></div>
+<div class="gal rv" id="gal" style="--d:2" hidden><div class="stage" id="stage" tabindex="0" role="button" aria-label="지금 사진 크게 보기"><div id="slides"></div><button class="arr" id="gp" aria-label="이전 사진"><svg viewBox="0 0 22 40" aria-hidden="true"><path d="M18 3L4 20l14 17"/></svg></button><button class="arr" id="gn" aria-label="다음 사진"><svg viewBox="0 0 22 40" aria-hidden="true"><path d="M4 3l14 17L4 37"/></svg></button><button id="gplay" aria-label="사진 넘기기 멈춤"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="st" d="M6 4h4v16H6zM14 4h4v16h-4z"/><path class="go" d="M7 4l13 8-13 8z"/></svg></button><span class="num" id="gnum"></span></div><div class="film" id="film"><div id="thumbs"></div></div></div>
+<div id="wall" hidden></div><button id="spread" aria-expanded="false" aria-controls="wall" hidden></button></section>
 <div class="bloom" aria-hidden="true"></div>
 
 <section class="nopg" id="way"><span class="en rv" aria-hidden="true">안내</span><h2 class="rv" style="--d:1">오시는 길</h2><svg class="pin" viewBox="0 0 24 32" aria-hidden="true"><path fill-rule="evenodd" d="M12 31S1 20 1 11.500a11 11 0 0 1 22 0C23 20 12 31 12 31zM12 16a4.500 4.500 0 1 0 0-9 4.500 4.500 0 0 0 0 9z"/></svg>
@@ -298,7 +303,7 @@ const branch=k=>`<svg viewBox="0 0 260 110">${[['M-6 74C36 66 78 44 128 46C168 4
 const twigs=()=>all('.bloom').filter(b=>!b.closest('[hidden],dialog')).forEach((b,i)=>{const k=i%2?'w':'p',on=b.classList.contains('in');if(b.dataset.k!=k){b.dataset.k=k;b.className='bloom '+(i%2?'r w':'l p')+(on?' in':'');b.innerHTML=branch(k)}});
 
 if(C.middle){$('mid').hidden=false;document.querySelector('.mid').append(img(C.middle,'신랑 이재준과 신부 이유림'))}
-// 사진첩: 관리탭에서 넣은 사진을 보여 줌. 한 장도 없으면 나오지 않음
+// 사진첩: 관리탭에서 넣은 사진을 보여 줌. 한 장도 없으면 빈 앨범을 보여 줌
 let P=[],N=0,gi=0,gT,gSeen=false,gOn=mo,sx=0,sy=0,swiped=false;const stage=$('stage'),slides=$('slides'),thumbs=$('thumbs'),film=$('film'),wall=$('wall'),lb=$('lb'),track=$('track');
 const css=p=>`--s:url("${p.s}");--r:${(p.w/p.h).toFixed(4)}`,wrap=i=>(i%N+N)%N;
 // 큰 사진은 지금 볼 것과 앞뒤 것만 받고, 다 받기 전에는 작은 사진을 먼저 보여 줌
@@ -317,7 +322,7 @@ const gShow=(i,first)=>{const F=slides.children,old=gi,d=i>=gi?1:-1;gi=wrap(i);[
 const gaps=()=>{const r=stage.clientWidth/stage.clientHeight;[...slides.children].forEach((f,k)=>f.classList.toggle('gap',Math.abs(P[k].w/P[k].h/r-1)>.004))};new ResizeObserver(gaps).observe(stage);
 // 작은 사진을 받지 못하면 몇 초 뒤에 다시 받음
 const again=(m,n=0)=>{m.onerror=()=>{if(n++<5)setTimeout(()=>{if(m.isConnected)m.src=m.src},3000*n)};return m};
-const gallery=list=>{P=list;N=P.length;$('photo').hidden=document.querySelector('nav a[href="#photo"]').hidden=!N;if(!N)return;
+const gallery=list=>{P=list;N=P.length;$('blank').hidden=true;$('gal').hidden=false;
   const R=P.map(p=>p.w/p.h).sort((a,b)=>a-b);stage.style.setProperty('--r',Math.min(1.25,Math.max(2/3,R[N>>1])));
   slides.replaceChildren(...P.map((p,i)=>{const f=el('figure'),m=new Image();m.alt=`사진 ${i+1}`;f.style.cssText=css(p);f.append(m);return f}));
   thumbs.replaceChildren(...P.map((p,i)=>{const b=el('button');b.style.cssText=css(p);b.ariaLabel=`사진 ${i+1} 보기`;b.append(again(img(p.s,'')));b.onclick=()=>gShow(i);return b}));
@@ -332,7 +337,7 @@ stage.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].
 stage.addEventListener('touchend',e=>{const x=e.changedTouches[0].clientX-sx,y=e.changedTouches[0].clientY-sy;if(Math.abs(x)>40&&Math.abs(x)>Math.abs(y)){swiped=true;gShow(gi+(x<0?1:-1))}},{passive:true});
 stage.onclick=()=>{if(swiped)swiped=false;else look(P,gi)};stage.onkeydown=e=>{if(e.target!=stage)return;const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d)gShow(gi+d);else if(e.key=='Enter'||e.key==' '){e.preventDefault();look(P,gi)}};
 new IntersectionObserver(e=>{gSeen=e[e.length-1].isIntersecting;gTick()},{threshold:.5}).observe(stage);document.addEventListener('visibilitychange',()=>gTick());new MutationObserver(()=>gTick()).observe(document.body,{attributeFilter:['class']});
-for(const t of['touchstart','touchmove','wheel'])film.addEventListener(t,()=>gTick(5000),{passive:true}); // 필름 띠를 손으로 넘기는 동안에는 기다림
+for(const t of['touchstart','touchmove','wheel'])film.addEventListener(t,()=>gTick(5000),{passive:true}); // 작은 사진 줄을 손으로 넘기는 동안에는 기다림
 // 크게 보기. 큰 사진은 보고 있는 것과 앞뒤 것만 받음
 let li=0,hush=0;const lNum=()=>{if(lb.className)return;$('lbn').textContent=`${li+1} / ${N}`;for(let k=li-1;k<=li+1;k++){const m=track.children[k]?.firstChild;if(m)ask(m,P[k].b)}},lGo=i=>{hush=performance.now()+700;li=Math.max(0,Math.min(N-1,i));track.scrollTo({left:li*track.clientWidth,behavior:mo?'smooth':'auto'});lNum()};
 const look=(list,i,name)=>{clearTimeout(gT);lb.className=name?'yak':'';$('lbn').textContent=name||'';track.replaceChildren(...list.map((p,k)=>{const d=el('div'),m=new Image();m.alt=name||`사진 ${k+1}`;if(name)m.src=p;else d.style.cssText=css(p);d.append(m);return d}));lb.showModal();document.body.classList.add('lock');li=i;track.scrollLeft=i*track.clientWidth;lNum();
@@ -361,12 +366,12 @@ let seat=0;try{if(performance.getEntriesByType('navigation')[0]?.type!='navigate
 addEventListener('pagehide',()=>{if(seat)return;const z=all('main section');let k=-1;z.forEach((s,i)=>{if(s.offsetHeight&&topOf(s)<=scrollY+1)k=i});try{sessionStorage.setItem('spot',JSON.stringify(k<0?0:[k,scrollY-topOf(z[k])]))}catch{}});
 for(const t of['touchmove','wheel','keydown','click'])addEventListener(t,()=>{if(!document.body.classList.contains('lock'))seat=0},{passive:true}); // 하객이 먼저 움직였으면 그대로 둠
 const back=()=>{const s=all('main section')[seat[0]],h=s?.offsetHeight;if(h)scrollTo({top:topOf(s)+(seat[1]>h?Math.max(0,h-innerHeight/2):seat[1]),behavior:'instant'})};
-const guide=({people:list,book,photos})=>{const at=all('main section').find(s=>s.getBoundingClientRect().bottom>80)||$('way'),y=at.getBoundingClientRect().top;if(photos?.length)gallery(photos.map(p=>({s:`${API}/photo/${p.id}-s`,b:`${API}/photo/${p.id}`,w:p.w,h:p.h})));if(book){notes=book;shelf()}$('bookbox').hidden=document.querySelector('nav a[href="#book"]').hidden=!book;now=-1;$('acc').replaceChildren(...accounts(list));$('heart').hidden=!$('acc').children.length;twigs();
+const guide=({people:list,book,photos})=>{const at=all('main section').find(s=>s.getBoundingClientRect().bottom>80)||$('way'),y=at.getBoundingClientRect().top;if(photos?.length)gallery(photos.map(p=>({s:`${API}/photo/${p.id}-s`,b:`${API}/photo/${p.id}`,w:p.w,h:p.h})));else $('blank').classList.add('ok');if(book){notes=book;shelf()}$('bookbox').hidden=document.querySelector('nav a[href="#book"]').hidden=!book;now=-1;$('acc').replaceChildren(...accounts(list));$('heart').hidden=!$('acc').children.length;twigs();
   const dy=at.getBoundingClientRect().top-y; // 늦게 나타난 사진첩이 읽던 자리를 밀어내지 않게 함
   if(seat)back();else if(scrollY&&Math.abs(dy)>1)scrollBy({top:dy,behavior:'instant'});seat=0;onS()};
 // 첫 화면 사진을 먼저 받고 나서 사진첩을 받음(늦어도 6초 뒤에는 시작)
 const front=document.querySelector('.pic img'),ready=front.complete?0:new Promise(r=>{front.onload=front.onerror=r;setTimeout(r,6000)});
-const load=k=>Promise.all([fetch(API+'/info').then(r=>r.ok?r.json():Promise.reject()),ready]).then(([d])=>guide(d)).catch(()=>setTimeout(load,k?3000:20000,k&&k-1)); // 연결이 돌아올 때까지 계속 시도
+const load=k=>Promise.all([fetch(API+'/info').then(r=>r.ok?r.json():Promise.reject()),ready]).then(([d])=>guide(d)).catch(()=>{$('blank').classList.add('ok');setTimeout(load,k?3000:20000,k&&k-1)}); // 연결이 돌아올 때까지 계속 시도
 
 // 장 넘김
 if(mo){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in');else if(e.boundingClientRect.top>0)e.target.classList.remove('in')}),{rootMargin:'0px 0px -10% 0px'});
