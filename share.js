@@ -18,7 +18,7 @@ window.kakaoShare = (button, say) => {
           objectType: 'feed',
           content: {
             title: '이재준 · 이유림 결혼합니다', description: '2027년 3월 27일 토요일 오후 1시\n켄싱턴호텔 여의도 15층',
-            imageUrl: home + 'photos/share-0327.jpg', imageWidth: 1200, imageHeight: 630, link: to(link)
+            imageUrl: home + 'photos/share-tall.jpg', imageWidth: 1080, imageHeight: 1440, link: to(link)
           },
           buttons: [{ title: '청첩장 보기', link: to(link) }, { title: '오시는 길', link: to(link + '#way') }]
         });
