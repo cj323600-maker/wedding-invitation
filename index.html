@@ -107,16 +107,24 @@ h1{font-size:clamp(49px,15.4vw,72px);line-height:1.14;letter-spacing:.01em;white
 .cnt{display:flex;justify-content:center;gap:10px;margin:32px 0 18px}.cnt div{width:72px;padding:10px 0;border:1px solid var(--line);border-radius:12px;background:#fff}
 .cnt b{display:block;font-size:26px;line-height:1.2}.cnt small{font-size:14px;color:var(--mute)}#ddmsg b{color:var(--rose)}
 
-/* 사진: 큰 사진이 밀려 들어오고 아래 작은 사진이 따라감. 누르면 크게 */
-.gal{margin:30px -24px 0}.stage{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--ph);touch-action:pan-y;cursor:zoom-in;-webkit-user-select:none;user-select:none}
-.stage figure{position:absolute;inset:0;margin:0;transform:translateX(100%);transition:transform .85s cubic-bezier(.65,0,.25,1)}.stage .on{z-index:1}
-.gal img,.mid img{display:block;width:100%;height:100%;object-fit:cover}.mo .stage img{transform:scale(1.1);transition:transform 6s cubic-bezier(.25,.6,.3,1)}.mo .stage .on img{transform:none}
-.arr{position:absolute;top:50%;left:2px;z-index:3;width:48px;height:72px;padding:0;border:0;background:none;color:#fff;filter:drop-shadow(0 1px 3px rgb(0 0 0/.4));transform:translateY(-50%)}.arr:active{transform:translateY(-50%) scale(.94)}#gn{left:auto;right:2px}
+/* 사진첩: 영화 필름처럼 한 장씩 빠르게 넘어가고, 아래 필름 띠가 따라감. 사진은 자르지 않고 남는 곳은 같은 사진을 흐리게 깔아 채움 */
+.gal{margin:30px -24px 0;background:#2b2522}.stage{position:relative;aspect-ratio:var(--r,.8);max-height:78svh;width:100%;overflow:hidden;background:#2b2522;touch-action:pan-y;cursor:zoom-in;-webkit-user-select:none;user-select:none}
+#slides{position:absolute;inset:0}.stage figure{position:absolute;inset:0;margin:0;overflow:hidden;visibility:hidden;transition:transform .55s cubic-bezier(.7,0,.2,1)}.stage .on,.stage .was{visibility:visible}.stage .on{z-index:1}
+.stage figure::before{content:"";position:absolute;inset:-90px;background:var(--s) center/cover;filter:blur(38px) brightness(.86) saturate(1.1)}
+.stage figure::after{content:"";position:absolute;inset:0;background:var(--s) center/contain no-repeat}.stage img{position:absolute;inset:0;z-index:1;width:100%;height:100%;object-fit:contain}.stage img:not([src]),#track img:not([src]){visibility:hidden}
+.stage.spin figure{transition:none}.stage.spin #slides{animation:gate .11s steps(2,jump-none) infinite alternate}@keyframes gate{from{transform:translateY(-5px)}to{transform:translateY(5px)}}
+.arr{position:absolute;top:50%;left:2px;z-index:3;width:48px;height:72px;padding:0;border:0;background:none;color:#fff;filter:drop-shadow(0 1px 3px rgb(0 0 0/.5));transform:translateY(-50%)}.arr:active{transform:translateY(-50%) scale(.94)}#gn{left:auto;right:2px}
 .arr svg{width:20px;height:38px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-.num{position:absolute;right:12px;bottom:14px;z-index:3;padding:3px 10px;border-radius:999px;background:rgb(40 32 28/.5);color:#fff;font-size:13px}
-#gbar{position:absolute;left:0;bottom:0;z-index:3;height:2px;width:0;background:#fff}#gbar.run{width:100%;transition:width 4s linear}
-.thumbs{position:relative;display:flex;gap:6px;overflow-x:auto;padding:8px 0 4px;scrollbar-width:none;scroll-behavior:smooth}.thumbs::-webkit-scrollbar{display:none}
-.thumbs button{position:relative;flex:0 0 22%;aspect-ratio:1;padding:0;border:0;border-radius:0;background:none;opacity:.5;transition:opacity .35s}.thumbs .on{opacity:1}.thumbs .on::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 2px var(--rose)}
+.num{position:absolute;right:12px;bottom:14px;z-index:3;padding:3px 10px;border-radius:999px;background:rgb(40 32 28/.6);color:#fff;font-size:14px;font-variant-numeric:tabular-nums}
+#gplay{position:absolute;left:6px;bottom:6px;z-index:3;width:44px;height:44px;padding:0;border:0;background:none;color:#fff}#gplay svg{width:30px;height:30px;padding:8px;border-radius:50%;background:rgb(40 32 28/.6);fill:currentColor}#gplay .go,#gplay.stop .st{display:none}#gplay.stop .go{display:block}
+.film{position:relative;overflow-x:auto;scrollbar-width:none}.film::-webkit-scrollbar{display:none}
+#thumbs{position:relative;display:flex;gap:5px;width:max-content;min-width:100%;padding:19px 8px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='8'%3E%3Crect x='4' width='10' height='8' rx='2' fill='%23faf7f1'/%3E%3C/svg%3E") 0 6px/18px 8px repeat-x,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='8'%3E%3Crect x='4' width='10' height='8' rx='2' fill='%23faf7f1'/%3E%3C/svg%3E") 0 calc(100% - 6px)/18px 8px repeat-x #2b2522}
+#thumbs button{flex:none;height:72px;min-height:0;aspect-ratio:var(--r);padding:0;border:0;border-radius:2px;overflow:hidden;background:#463d38;opacity:.5;transition:opacity .3s}#thumbs .on{opacity:1;box-shadow:0 0 0 2px #fffdf9}#thumbs button:focus-visible{opacity:1;outline-color:#fff;outline-offset:-3px}
+#thumbs img,#wall img,.mid img{display:block;width:100%;height:100%;object-fit:cover}
+/* 펼쳐 보기: 세 줄로 나눠 원래 비율 그대로 놓음 */
+#wall{display:flex;gap:6px;margin:14px -14px 0}#wall>div{flex:1 1 0;display:flex;flex-direction:column;gap:6px}#wall button{display:block;width:100%;min-height:0;aspect-ratio:var(--r);padding:0;border:0;border-radius:3px;overflow:hidden;background:var(--ph);cursor:zoom-in}
+.mo #wall button{animation:unfold .7s cubic-bezier(.2,.8,.2,1) calc(var(--i)*38ms) both}@keyframes unfold{from{opacity:0;transform:perspective(600px) translateY(-46px) rotateX(-58deg)}}
+#spread{margin-top:22px}
 #mid{padding-top:0}.mid{margin:0;aspect-ratio:4/5;border-radius:6px;overflow:hidden;background:var(--ph)}.mo .mid img{transform:scale(1.12);transition:transform 2.4s var(--ease)}.mo .in .mid img{transform:none}
 
 /* 오시는 길 */
@@ -188,13 +196,13 @@ dialog{border:0;padding:0;background:var(--card);color:var(--ink)}
 #lb{width:100%;height:100%;max-width:none;max-height:none;background:rgb(18 15 14/.95);color:#fff}#lb[open]{display:flex;flex-direction:column}#lb button{background:none;border-color:#6b625c;color:#fff}
 .lbt{display:flex;justify-content:space-between;align-items:center;padding:8px 8px 8px 18px}.lbt button{border:0}
 #track{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}#track::-webkit-scrollbar{display:none}
-#track div{flex:0 0 100%;scroll-snap-align:center;display:grid;place-items:center;padding:12px}#track img{display:block;max-width:100%;max-height:100%;object-fit:contain}
+#track div{flex:0 0 100%;scroll-snap-align:center;display:grid;grid-template:100%/100%;place-items:center;padding:12px}#track div{background:var(--s,none) center/contain no-repeat content-box}#track img{display:block;width:100%;height:100%;object-fit:contain}
 .lbn{display:flex;justify-content:center;gap:12px;padding:12px 0 calc(16px + env(safe-area-inset-bottom,0px))}
 /* 약도는 글씨가 읽히도록 폰에서는 화면보다 넓게 두고 옆으로 밀어서 봄 */
 #lb.yak #track{scroll-snap-type:none}#lb.yak #track div{flex:none;min-width:100%;padding:0;grid-template-rows:100%}#lb.yak img{width:auto;height:min(100%,640px);max-width:none;background:#fff}#lb.yak .lbn{display:block;text-align:center;font-size:15px;color:#d9d0c8}#lb.yak .lbn button,#lb:not(.yak) .lbn p,#lb.all .lbn{display:none}@media(min-width:960px){#lb.yak .lbn{visibility:hidden}}
 #lb.all #track{display:grid;grid-auto-rows:max-content;gap:16px;align-content:start;width:min(480px,100%);margin:0 auto;padding:12px 18px 30px;overflow:hidden auto;scroll-snap-type:none}#lb.all .memo{aspect-ratio:auto;min-height:340px;padding-bottom:140px;text-align:center;content-visibility:auto;contain-intrinsic-height:400px}#lb.all .memo p{display:block}#lb.all .memo span{white-space:normal;overflow-wrap:anywhere}
 
-@media(max-width:360px){nav a{font-size:14px}.hi{font-size:14.5px}section,footer{padding-inline:18px}.gal,.map{margin-inline:-18px}#memos{margin-inline:-18px;padding-inline:18px}.sheet form,#done{padding-inline:18px}.end{margin-inline:-18px;padding-inline:18px}.row{grid-template-columns:70px minmax(0,1fr);gap:8px}.card{padding-inline:14px}summary,.who{padding-left:14px}.navi a{font-size:14px;gap:4px}.seg input:checked+span::before{margin-right:4px}.seg input:checked+span{letter-spacing:-.03em}}
+@media(max-width:360px){nav a{font-size:14px}.hi{font-size:14.5px}section,footer{padding-inline:18px}.gal,.map{margin-inline:-18px}#wall{margin-inline:-10px}#memos{margin-inline:-18px;padding-inline:18px}.sheet form,#done{padding-inline:18px}.end{margin-inline:-18px;padding-inline:18px}.row{grid-template-columns:70px minmax(0,1fr);gap:8px}.card{padding-inline:14px}summary,.who{padding-left:14px}.navi a{font-size:14px;gap:4px}.seg input:checked+span::before{margin-right:4px}.seg input:checked+span{letter-spacing:-.03em}}
 /* 카카오톡 안에서 열면 화면이 짧으므로 안내부터 줄여, 적는 칸이 스크롤 없이 모두 보이게 함 */
 @media(max-height:744px){.when{display:none}}@media(max-height:649px){.ppl{display:none}.hi{margin-top:6px}}@media(max-height:584px){.hi{display:none}}@media(max-height:490px){.end{box-shadow:0 -10px 16px -10px rgb(59 52 48/.35)}}
 </style></head><body>
@@ -213,7 +221,7 @@ dialog{border:0;padding:0;background:var(--card);color:var(--ink)}
 
 <div id="intro" role="dialog" aria-label="인트로"><button id="skip" aria-label="인트로 건너뛰기">SKIP →</button><div class="ib"><svg class="hrt" aria-hidden="true"><use href="#hrt"/></svg><p id="typed" aria-label="이재준, 이유림 결혼합니다."></p></div><p id="iwhen">2027년 3월 27일 토요일 오후 1시<br>켄싱턴호텔 여의도 15층</p></div>
 <div id="bar" aria-hidden="true"></div>
-<nav class="off" aria-label="청첩장 메뉴"><i id="pill" aria-hidden="true"></i><a href="#top">메인</a><a href="#day">예식일</a><a href="#photo">사진</a><a href="#way">장소</a><a href="#book" hidden>방명록</a><a href="#rs">참석</a></nav>
+<nav class="off" aria-label="청첩장 메뉴"><i id="pill" aria-hidden="true"></i><a href="#top">메인</a><a href="#day">예식일</a><a href="#photo" hidden>사진</a><a href="#way">장소</a><a href="#book" hidden>방명록</a><a href="#rs">참석</a></nav>
 
 <main><header class="cover" id="top"><div class="pic"><img src="photos/cover.webp" width="1333" height="2000" alt="신랑 이재준과 신부 이유림" fetchpriority="high"></div><canvas id="snow" aria-hidden="true"></canvas>
 <div class="ttl"><p class="t">이재준 · 이유림</p><h1 aria-label="우리, 결혼합니다"><span>우리,</span> <span>결혼합니다</span></h1><p class="drow"><span>2027년</span> <span>3월 27일</span> <span>토요일</span></p><p class="drow"><span>오후 1시</span> <span>켄싱턴호텔 여의도 15층</span></p></div></header>
@@ -229,7 +237,8 @@ dialog{border:0;padding:0;background:var(--card);color:var(--ink)}
 <div class="cnt rv z" id="cnt" style="--d:1"><div><b id="cd">0</b><small>일</small></div><div><b id="chh">0</b><small>시간</small></div><div><b id="cm">0</b><small>분</small></div></div><p class="rv" style="--d:2" id="ddmsg"></p></section>
 
 <section id="photo" hidden><span class="en rv" aria-hidden="true">사진</span><h2 class="rv" style="--d:1">우리의 순간들</h2>
-<div class="gal rv" style="--d:2"><div class="stage" id="stage" tabindex="0" role="button" aria-label="지금 사진 크게 보기"><div id="slides"></div><button class="arr" id="gp" aria-label="이전 사진"><svg viewBox="0 0 22 40" aria-hidden="true"><path d="M18 3L4 20l14 17"/></svg></button><button class="arr" id="gn" aria-label="다음 사진"><svg viewBox="0 0 22 40" aria-hidden="true"><path d="M4 3l14 17L4 37"/></svg></button><span class="num" id="gnum"></span><i id="gbar"></i></div><div class="thumbs" id="thumbs"></div></div></section>
+<div class="gal rv" style="--d:2"><div class="stage" id="stage" tabindex="0" role="button" aria-label="지금 사진 크게 보기"><div id="slides"></div><button class="arr" id="gp" aria-label="이전 사진"><svg viewBox="0 0 22 40" aria-hidden="true"><path d="M18 3L4 20l14 17"/></svg></button><button class="arr" id="gn" aria-label="다음 사진"><svg viewBox="0 0 22 40" aria-hidden="true"><path d="M4 3l14 17L4 37"/></svg></button><button id="gplay" aria-label="사진 넘기기 멈춤"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="st" d="M6 4h4v16H6zM14 4h4v16h-4z"/><path class="go" d="M7 4l13 8-13 8z"/></svg></button><span class="num" id="gnum"></span></div><div class="film" id="film"><div id="thumbs"></div></div></div>
+<div id="wall" hidden></div><button id="spread" aria-expanded="false" aria-controls="wall"></button></section>
 <div class="bloom" aria-hidden="true"></div>
 
 <section class="nopg" id="way"><span class="en rv" aria-hidden="true">안내</span><h2 class="rv" style="--d:1">오시는 길</h2><svg class="pin" viewBox="0 0 24 32" aria-hidden="true"><path fill-rule="evenodd" d="M12 31S1 20 1 11.500a11 11 0 0 1 22 0C23 20 12 31 12 31zM12 16a4.500 4.500 0 1 0 0-9 4.500 4.500 0 0 0 0 9z"/></svg>
@@ -288,28 +297,49 @@ const branch=k=>`<svg viewBox="0 0 260 110">${[['M-6 74C36 66 78 44 128 46C168 4
 // 화면에 있는 가지만 세어 왼쪽 분홍과 오른쪽 흰 매화를 번갈아 놓음
 const twigs=()=>all('.bloom').filter(b=>!b.closest('[hidden],dialog')).forEach((b,i)=>{const k=i%2?'w':'p',on=b.classList.contains('in');if(b.dataset.k!=k){b.dataset.k=k;b.className='bloom '+(i%2?'r w':'l p')+(on?' in':'');b.innerHTML=branch(k)}});
 
-// 사진: config.js에 적은 파일이 있을 때만 나옴
-const P=C.photos||[],N=P.length;$('photo').hidden=!N;if(!N)document.querySelector('nav a[href="#photo"]').remove();
 if(C.middle){$('mid').hidden=false;document.querySelector('.mid').append(img(C.middle,'신랑 이재준과 신부 이유림'))}
-let gi=0,gT,gSeen=false,sx=0,sy=0,swiped=false;const stage=$('stage'),slides=$('slides'),thumbs=$('thumbs'),lb=$('lb'),track=$('track');
-const place=(e,x,a)=>{e.style.transition=a&&mo?'':'none';e.style.transform=`translateX(${x}%)`};
-const gTick=()=>{clearTimeout(gT);$('gbar').classList.remove('run');void $('gbar').offsetWidth;if(!mo||N<2||!gSeen||document.hidden||document.querySelector('dialog[open]'))return;$('gbar').classList.add('run');gT=setTimeout(()=>gShow(gi+1),4000)};
-const gShow=(i,first)=>{const F=[...slides.children],old=gi,d=i>=gi?1:-1;gi=(i+N)%N;
-  if(first||old==gi)F.forEach((f,k)=>place(f,k==gi?0:100));else{F.forEach((f,k)=>{if(k!=gi&&k!=old)place(f,100)});place(F[gi],100*d);void F[gi].offsetWidth;place(F[gi],0,1);place(F[old],-100*d,1)}
-  F.forEach((f,k)=>{f.classList.toggle('on',k==gi);f.ariaHidden=k!=gi});[...thumbs.children].forEach((t,k)=>{t.classList.toggle('on',k==gi);t.ariaCurrent=k==gi});
-  const t=thumbs.children[gi];thumbs.scrollLeft=t.offsetLeft-(thumbs.clientWidth-t.offsetWidth)/2;$('gnum').textContent=`${gi+1} / ${N}`;gTick()};
-if(N){P.forEach((s,i)=>{const f=el('figure'),b=el('button');f.append(img(s,`사진 ${i+1}`));slides.append(f);b.ariaLabel=`사진 ${i+1} 보기`;b.append(img(s,''));b.onclick=()=>gShow(i);thumbs.append(b)});gShow(0,1);
-  $('gp').onclick=e=>{e.stopPropagation();gShow(gi-1)};$('gn').onclick=e=>{e.stopPropagation();gShow(gi+1)};
-  stage.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY;swiped=false},{passive:true});
-  stage.addEventListener('touchend',e=>{const x=e.changedTouches[0].clientX-sx,y=e.changedTouches[0].clientY-sy;if(Math.abs(x)>40&&Math.abs(x)>Math.abs(y)){swiped=true;gShow(gi+(x<0?1:-1))}},{passive:true});
-  stage.onclick=()=>{if(swiped)swiped=false;else look(P,gi)};stage.onkeydown=e=>{if(e.target!=stage)return;const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d)gShow(gi+d);else if(e.key=='Enter'||e.key==' '){e.preventDefault();look(P,gi)}};
-  const gio=new IntersectionObserver(e=>{gSeen=e[e.length-1].isIntersecting;gTick()},{threshold:.35});gio.observe(stage);document.addEventListener('visibilitychange',gTick)}
-// 크게 보기
-let li=0;const lNum=()=>{if(!lb.className)$('lbn').textContent=`${li+1} / ${N}`},lGo=i=>{li=Math.max(0,Math.min(N-1,i));track.scrollTo({left:li*track.clientWidth,behavior:mo?'smooth':'auto'});lNum()};
-const look=(list,i,name)=>{lb.className=name?'yak':'';$('lbn').textContent=name||'';track.replaceChildren(...list.map((s,k)=>{const d=el('div'),m=img(s,name||`사진 ${k+1}`);m.loading='eager';d.append(m);return d}));lb.showModal();document.body.classList.add('lock');li=i;track.scrollLeft=i*track.clientWidth;lNum();if(N)gTick();
+// 사진첩: 관리탭에서 넣은 사진을 보여 줌. 한 장도 없으면 나오지 않음
+let P=[],N=0,gi=0,gT,gSeen=false,gOn=mo,spun=!mo,spinning=0,sx=0,sy=0,swiped=false;const stage=$('stage'),slides=$('slides'),thumbs=$('thumbs'),film=$('film'),wall=$('wall'),lb=$('lb'),track=$('track');
+const css=p=>`--s:url("${p.s}");--r:${(p.w/p.h).toFixed(4)}`,wrap=i=>(i%N+N)%N;
+// 큰 사진은 지금 볼 것과 앞뒤 것만 받고, 다 받기 전에는 작은 사진을 먼저 보여 줌
+const ask=(m,s)=>{if(!m.src){m.onerror=()=>m.removeAttribute('src');m.src=s}return m}, // 받지 못한 사진은 다음에 볼 때 다시 받음
+  need=i=>ask(slides.children[wrap(i)].firstChild,P[wrap(i)].b);
+const mark=()=>{[...slides.children].forEach((f,k)=>{f.classList.toggle('on',k==gi);f.ariaHidden=k!=gi});[...thumbs.children].forEach((t,k)=>{t.classList.toggle('on',k==gi);t.ariaCurrent=k==gi});$('gnum').textContent=`${gi+1} / ${N}`};
+const move=(e,x,a)=>{e.style.transition=a&&mo?'':'none';e.style.transform=x?`translateX(calc(${x*100}% + ${x*12}px))`:''};
+// 첫 화면이나 창이 덮고 있는 동안에는 넘기지 않음
+const still=()=>document.hidden||document.body.classList.contains('lock');
+const gTick=(wait=1900)=>{clearTimeout(gT);if(!gOn||N<2||!gSeen||spinning||still()||!wall.hidden)return;
+  let late=0;const next=()=>{if(!need(gi+1).complete&&late++<3)gT=setTimeout(next,500);else gShow(gi+1)};gT=setTimeout(next,wait)};
+const gShow=(i,first)=>{halt();const F=slides.children,old=gi,d=i>=gi?1:-1;gi=wrap(i);[...F].forEach((f,k)=>{f.classList.toggle('was',k==old&&k!=gi);if(k!=old&&k!=gi)move(f,0)});
+  if(!first&&old!=gi){move(F[old],0);move(F[gi],d);void F[gi].offsetWidth;move(F[gi],0,1);move(F[old],-d,1)}else move(F[gi],0);
+  need(gi);if(N>1){need(gi+1);if(!first)need(gi-1)}mark();const t=thumbs.children[gi];film.scrollTo({left:t.offsetLeft-(film.clientWidth-t.offsetWidth)/2,behavior:mo&&!first?'smooth':'auto'});gTick()};
+// 처음 보일 때 필름이 감기듯 사진이 빠르게 지나가다 첫 장에서 멈춤
+const halt=()=>{if(!spinning)return;cancelAnimationFrame(spinning);spinning=0;stage.classList.remove('spin')};
+const spin=()=>{spun=true;const n=Math.min(18,N);if(n<4)return gTick();stage.classList.add('spin');const from=film.scrollWidth-film.clientWidth,t0=performance.now()+450;let k=-1;
+  const roll=t=>{const z=Math.min(1,Math.max(0,(t-t0)/2300)),e=1-(1-z)**2.6,q=Math.min(n-1,Math.floor(e*n));film.scrollLeft=from*(1-e);if(q!=k){k=q;gi=n-1-q;for(const f of slides.children){f.classList.remove('was');move(f,0)}mark()}
+    if(z<1)spinning=requestAnimationFrame(roll);else gShow(0,1)};spinning=requestAnimationFrame(roll)};
+const gallery=list=>{P=list;N=P.length;$('photo').hidden=document.querySelector('nav a[href="#photo"]').hidden=!N;if(!N)return;halt();
+  const R=P.map(p=>p.w/p.h).sort((a,b)=>a-b);stage.style.setProperty('--r',Math.min(1.25,Math.max(2/3,R[N>>1])));
+  slides.replaceChildren(...P.map((p,i)=>{const f=el('figure'),m=new Image();m.alt=`사진 ${i+1}`;f.style.cssText=css(p);f.append(m);return f}));
+  thumbs.replaceChildren(...P.map((p,i)=>{const b=el('button');b.style.cssText=css(p);b.ariaLabel=`사진 ${i+1} 보기`;b.append(img(p.s,''));b.onclick=()=>gShow(i);return b}));
+  $('gplay').hidden=!mo||N<2;$('gp').hidden=$('gn').hidden=film.hidden=N<2;$('spread').hidden=N<4;fold(true);gi=0;gShow(0,1)};
+const fold=v=>{wall.hidden=v;$('spread').ariaExpanded=!v;$('spread').textContent=v?`사진 ${N}장 펼쳐 보기`:'사진 접기';if(v){wall.replaceChildren();return}
+  // 가장 짧은 줄에 다음 사진을 놓아 세 줄의 길이를 맞춤
+  const cols=[0,1,2].map(()=>({e:el('div'),h:0}));P.forEach((p,i)=>{const c=cols.reduce((a,b)=>b.h<a.h-.01?b:a),b=el('button');b.style.cssText=css(p)+`;--i:${Math.min(i,24)}`;b.ariaLabel=`사진 ${i+1} 크게 보기`;b.append(img(p.s,''));b.onclick=()=>look(P,i);c.e.append(b);c.h+=p.h/p.w});wall.replaceChildren(...cols.map(c=>c.e))};
+$('spread').onclick=()=>{const v=!wall.hidden;fold(v);if(v)scrollTo({top:topOf($('photo'))+40,behavior:'auto'});gTick()};
+$('gplay').onclick=e=>{e.stopPropagation();if(spinning)gShow(0,1);gOn=!gOn;$('gplay').classList.toggle('stop',!gOn);$('gplay').ariaLabel=gOn?'사진 넘기기 멈춤':'사진 자동으로 넘기기';gTick(300)};
+$('gp').onclick=e=>{e.stopPropagation();gShow(gi-1)};$('gn').onclick=e=>{e.stopPropagation();gShow(gi+1)};
+stage.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY;swiped=false},{passive:true});
+stage.addEventListener('touchend',e=>{const x=e.changedTouches[0].clientX-sx,y=e.changedTouches[0].clientY-sy;if(Math.abs(x)>40&&Math.abs(x)>Math.abs(y)){swiped=true;gShow(gi+(x<0?1:-1))}},{passive:true});
+stage.onclick=()=>{if(swiped)swiped=false;else look(P,gi)};stage.onkeydown=e=>{if(e.target!=stage)return;const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d)gShow(gi+d);else if(e.key=='Enter'||e.key==' '){e.preventDefault();look(P,gi)}};
+const stir=()=>gSeen&&!spun&&N&&!still()?spin():gTick();new IntersectionObserver(e=>{gSeen=e[e.length-1].isIntersecting;stir()},{threshold:.5}).observe(stage);document.addEventListener('visibilitychange',stir);new MutationObserver(stir).observe(document.body,{attributeFilter:['class']});
+for(const t of['touchstart','touchmove','wheel'])film.addEventListener(t,()=>gTick(5000),{passive:true}); // 필름 띠를 손으로 넘기는 동안에는 기다림
+// 크게 보기. 큰 사진은 보고 있는 것과 앞뒤 것만 받음
+let li=0,hush=0;const lNum=()=>{if(lb.className)return;$('lbn').textContent=`${li+1} / ${N}`;for(let k=li-1;k<=li+1;k++){const m=track.children[k]?.firstChild;if(m)ask(m,P[k].b)}},lGo=i=>{hush=performance.now()+700;li=Math.max(0,Math.min(N-1,i));track.scrollTo({left:li*track.clientWidth,behavior:mo?'smooth':'auto'});lNum()};
+const look=(list,i,name)=>{halt();clearTimeout(gT);lb.className=name?'yak':'';$('lbn').textContent=name||'';track.replaceChildren(...list.map((p,k)=>{const d=el('div'),m=new Image();m.alt=name||`사진 ${k+1}`;if(name)m.src=p;else d.style.cssText=css(p);d.append(m);return d}));lb.showModal();document.body.classList.add('lock');li=i;track.scrollLeft=i*track.clientWidth;lNum();
   if(name)track.querySelector('img').decode().catch(()=>{}).then(()=>track.scrollLeft=track.scrollWidth)}; // 약도는 오른쪽에 있는 지도부터 보이게
-track.addEventListener('scroll',()=>{const i=Math.round(track.scrollLeft/track.clientWidth);if(i!=li){li=i;lNum()}},{passive:true});
-$('lbx').onclick=()=>lb.close();$('lbp').onclick=()=>lGo(li-1);$('lbq').onclick=()=>lGo(li+1);lb.onclose=()=>{document.body.classList.remove('lock');if(N&&!lb.className)gShow(li)};$('yak').onclick=()=>look(['photos/yakdo.jpg'],0,'약도');
+track.addEventListener('touchstart',()=>hush=0,{passive:true});track.addEventListener('scroll',()=>{if(performance.now()<hush)return;const i=Math.round(track.scrollLeft/track.clientWidth);if(i!=li){li=i;lNum()}},{passive:true});
+$('lbx').onclick=()=>lb.close();$('lbp').onclick=()=>lGo(li-1);$('lbq').onclick=()=>lGo(li+1);lb.onclose=()=>{document.body.classList.remove('lock');if(N&&!lb.className)gShow(li,1);else gTick()};$('yak').onclick=()=>look(['photos/yakdo.jpg'],0,'약도');
 
 // 달력과 남은 시간 (한국 시각)
 const first=new Date(Date.UTC(2027,2,1)).getUTCDay(),cls=k=>k%7?k%7==6?'sat':'':'sun';
@@ -327,8 +357,11 @@ const accounts=list=>['신랑측','신부측'].flatMap(sd=>{const L=list.filter(
 let notes=[];const memo=m=>{const a=el('article','memo');a.innerHTML='<svg aria-hidden="true"><use href="#memo"/></svg>';a.append(el('p','',m.text));if(m.name)a.append(el('span','',`-\u00a0${m.name}\u00a0-`));return a};
 const shelf=()=>{$('memos').replaceChildren(...(notes.length?notes.slice(0,10):[{text:'첫 번째 축하 글을\n기다리고 있습니다.'}]).map(memo));$('every').hidden=!notes.length};
 $('every').onclick=()=>{lb.className='all';$('lbn').textContent=`방명록 (${notes.length})`;track.replaceChildren(...notes.map(memo));lb.showModal();track.scrollTop=0;document.body.classList.add('lock')};$('memos').onclick=()=>notes.length?$('every').click():$('write').click();
-const guide=({people:list,book})=>{if(book){notes=book;shelf()}$('bookbox').hidden=document.querySelector('nav a[href="#book"]').hidden=!book;now=-1;$('acc').replaceChildren(...accounts(list));$('heart').hidden=!$('acc').children.length;twigs();onS()};
-const load=k=>fetch(API+'/info').then(r=>r.ok?r.json():Promise.reject()).then(guide).catch(()=>setTimeout(load,k?3000:20000,k&&k-1)); // 연결이 돌아올 때까지 계속 시도
+const guide=({people:list,book,photos})=>{const at=all('main section').find(s=>s.getBoundingClientRect().bottom>80)||$('way'),y=at.getBoundingClientRect().top;if(photos?.length)gallery(photos.map(p=>({s:`${API}/photo/${p.id}-s`,b:`${API}/photo/${p.id}`,w:p.w,h:p.h})));if(book){notes=book;shelf()}$('bookbox').hidden=document.querySelector('nav a[href="#book"]').hidden=!book;now=-1;$('acc').replaceChildren(...accounts(list));$('heart').hidden=!$('acc').children.length;twigs();
+  const dy=at.getBoundingClientRect().top-y;if(scrollY&&Math.abs(dy)>1)scrollBy({top:dy,behavior:'instant'});onS()}; // 늦게 나타난 사진첩이 읽던 자리를 밀어내지 않게 함
+// 첫 화면 사진을 먼저 받고 나서 사진첩을 받음(늦어도 6초 뒤에는 시작)
+const front=document.querySelector('.pic img'),ready=front.complete?0:new Promise(r=>{front.onload=front.onerror=r;setTimeout(r,6000)});
+const load=k=>Promise.all([fetch(API+'/info').then(r=>r.ok?r.json():Promise.reject()),ready]).then(([d])=>guide(d)).catch(()=>setTimeout(load,k?3000:20000,k&&k-1)); // 연결이 돌아올 때까지 계속 시도
 
 // 장 넘김
 if(mo){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in');else if(e.boundingClientRect.top>0)e.target.classList.remove('in')}),{rootMargin:'0px 0px -10% 0px'});
