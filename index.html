@@ -354,7 +354,7 @@ const accounts=list=>['신랑측','신부측'].flatMap(sd=>{const L=list.filter(
   for(const p of L){const w=el('div','who'),t=el('p'),b=el('button','','복사');t.append(el('small','',p.role+' '+p.name),p.bank+' ',el('span','no',p.account));b.ariaLabel=p.role+' 계좌번호 복사';b.onclick=()=>copy(`${p.bank} ${p.account} ${p.name}`,'계좌번호를 복사했습니다.');w.append(t,b);d.append(w)}return[d]});
 // 방명록: 서버가 글 목록을 함께 보내 줄 때만 나옴. 옆으로 넘기는 곳에는 최근 10개, 전체 보기에는 모두
 let notes=[];const memo=m=>{const a=el('article','memo');a.innerHTML='<svg aria-hidden="true"><use href="#memo"/></svg>';a.append(el('p','',m.text));if(m.name)a.append(el('span','',`-\u00a0${m.name}\u00a0-`));return a};
-const shelf=()=>{$('memos').replaceChildren(...(notes.length?notes.slice(0,10):[{text:'첫 번째 축하 글을\n기다리고 있습니다.'}]).map(memo));$('every').hidden=!notes.length};
+const shelf=()=>{$('memos').replaceChildren(...(notes.length?notes.slice(0,10):[{text:'축하 글을\n기다리고 있습니다.'}]).map(memo));$('every').hidden=!notes.length};
 $('every').onclick=()=>{lb.className='all';$('lbn').textContent=`방명록 (${notes.length})`;track.replaceChildren(...notes.map(memo));lb.showModal();track.scrollTop=0;document.body.classList.add('lock')};$('memos').onclick=()=>notes.length?$('every').click():$('write').click();
 // 새로고침하거나 다른 곳에 갔다 돌아왔을 때 보던 자리. 사진을 펼쳤다 접히면 길이가 달라지므로 '몇 번째 칸의 어디'로 적어 둠
 let seat=0;try{if(performance.getEntriesByType('navigation')[0]?.type!='navigate')seat=JSON.parse(sessionStorage.getItem('spot'))||0}catch{}
