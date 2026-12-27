@@ -17,10 +17,10 @@ window.kakaoShare = (button, say) => {
         Kakao.Share.sendDefault({
           objectType: 'feed',
           content: {
-            title: '이재준 · 이유림 결혼합니다', description: '2027년 3월 27일 토요일 오후 1시\n켄싱턴호텔 여의도 15층',
-            imageUrl: home + 'photos/share-tall.jpg', imageWidth: 1080, imageHeight: 1440, link: to(link)
+            title: '3월 27일 이재준 ♥ 이유림\n결혼합니다.',
+            imageUrl: home + 'photos/card-tall.jpg', imageWidth: 1080, imageHeight: 1440, link: to(link)
           },
-          buttons: [{ title: '청첩장 보기', link: to(link) }, { title: '오시는 길', link: to(link + '#way') }]
+          buttons: [{ title: '모바일청첩장', link: to(link) }, { title: '위치 보기', link: to(link + '#way') }]
         });
       } catch (e) { console.warn(e); say('카카오톡을 열지 못했습니다. 링크를 복사해 보내 주세요.'); }
     };
