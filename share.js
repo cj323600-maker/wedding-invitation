@@ -18,7 +18,7 @@ window.kakaoShare = (button, say) => {
           objectType: 'feed',
           content: {
             title: '3월 27일 이재준 ♥ 이유림\n결혼합니다.',
-            imageUrl: home + 'photos/card-tall.jpg', imageWidth: 1080, imageHeight: 1440, link: to(link)
+            imageUrl: home + 'photos/card-wide.jpg', imageWidth: 1600, imageHeight: 800, link: to(link)
           },
           buttons: [{ title: '모바일청첩장', link: to(link) }, { title: '위치 보기', link: to(link + '#way') }]
         });
