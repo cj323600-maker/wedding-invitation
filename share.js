@@ -20,7 +20,7 @@ window.kakaoShare = (button, say) => {
             title: '3월 27일 이재준 ♥ 이유림\n결혼합니다.',
             imageUrl: home + 'photos/card-wide.jpg', imageWidth: 1600, imageHeight: 800, link: to(link)
           },
-          buttons: [{ title: '모바일청첩장', link: to(link) }, { title: '위치 보기', link: to(link + '#way') }]
+          buttons: [{ title: '모바일청첩장', link: to(link) }, { title: '위치 보기', link: to(home + 'map/') }]
         });
       } catch (e) { console.warn(e); say('카카오톡을 열지 못했습니다. 링크를 복사해 보내 주세요.'); }
     };
